@@ -240,6 +240,17 @@ const GHIDRA_PATHS: &[KnownPath] = &[linux("/opt/ghidra", "support/analyzeHeadle
 
 const NO_ROOTS: &[KnownRoot] = &[];
 
+/// rea-video is a Python program installed by hand: its virtual environment's launcher, and the
+/// small shims people keep in a personal `bin` folder.
+const REA_VIDEO_PATHS: &[KnownPath] = &[
+    win("USERPROFILE", "bin/rea-video.cmd"),
+    win("USERPROFILE", ".rea-video/app/venv/Scripts/rea-video.exe"),
+    mac(Base::Env("HOME"), ".rea-video/app/venv/bin/rea-video"),
+    mac(Base::Env("HOME"), ".local/bin/rea-video"),
+    linux_home(".rea-video/app/venv/bin/rea-video"),
+    linux_home(".local/bin/rea-video"),
+];
+
 const fn root(os: &'static str, base: Base, rel: &'static str, depth: usize) -> KnownRoot {
     KnownRoot { os, base, rel, depth }
 }
@@ -584,6 +595,18 @@ pub const ENGINES: &[ExternalEngine] = &[
         path_setting: true,
         install: Install::Pinned(VINEFLOWER_PINS),
     },
+    ExternalEngine {
+        id: "rea_video",
+        name: "rea-video",
+        needed_for: "Taking a video apart shot by shot (needs Python)",
+        exes: &["rea-video"],
+        exes_windows: &["rea-video.cmd", "rea-video.exe"],
+        known_paths: REA_VIDEO_PATHS,
+        package_paths: NO_PKG_PATHS,
+        known_roots: NO_ROOTS,
+        path_setting: true,
+        install: Install::Manual,
+    },
 ];
 
 #[cfg(test)]
@@ -596,7 +619,15 @@ mod tests {
         let mut seen = HashSet::new();
         for e in ENGINES {
             assert!(seen.insert(e.id), "duplicate engine id {}", e.id);
-            assert!(!e.id.is_empty() && e.id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()), "bad id {}", e.id);
+            // Lower-case letters and digits, words joined by `_` (it is also a settings key).
+            assert!(
+                !e.id.is_empty()
+                    && !e.id.starts_with('_')
+                    && !e.id.ends_with('_')
+                    && e.id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'),
+                "bad id {}",
+                e.id
+            );
             assert!(!e.name.is_empty() && !e.needed_for.is_empty(), "{} needs a name and a purpose", e.id);
             assert!(!e.exes.is_empty() || !e.exes_windows.is_empty(), "{} has no executables", e.id);
             assert!(e.exes_windows.iter().all(|x| x.ends_with(".exe") || x.ends_with(".bat") || x.ends_with(".cmd")), "{}", e.id);

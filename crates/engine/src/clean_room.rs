@@ -150,6 +150,13 @@ pub const TOOLS: &[&str] = &[
     "adb_app_remove",
     "adb_app_launch",
     "adb_app_force_stop",
+    // A video watched as a viewer watches it: video_decompose reads a video in Clean room only
+    // when the person added it to the project (references or attachments) and refuses any other
+    // (tools/video_tools/folder.rs); the others read only the tools' own output folders.
+    "video_decompose",
+    "video_review_apply",
+    "video_report_show",
+    "video_reports_compare",
 ];
 
 /// Whether `id` runs in Clean room.
