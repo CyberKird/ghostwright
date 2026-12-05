@@ -270,7 +270,7 @@ pub fn image_compare(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     }
 
     let summary = format!(
-        "{:.0}% similar (SSIM {:.2}, {:.1}% of pixels differ by more than {}, perceptual-hash distance {phash_distance}/64){}.",
+        "{:.2}% similar (SSIM {:.3}, {:.1}% of pixels differ by more than {}, perceptual-hash distance {phash_distance}/64){}.",
         similarity * 100.0,
         ssim,
         over_share * 100.0,

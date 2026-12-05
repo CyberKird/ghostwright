@@ -14,6 +14,8 @@ const WORK: u32 = 160;
 /// Pixels more transparent than this are left out.
 const MIN_ALPHA: u8 = 128;
 const ROUNDS: usize = 12;
+/// Colours whose channels all differ by at most this are one colour (anti-aliasing, compression).
+const SAME: f64 = 6.0;
 
 fn d_colors() -> usize {
     6
@@ -87,6 +89,34 @@ fn cluster(px: &[[u8; 3]], k: usize) -> Vec<[f64; 3]> {
             break;
         }
         centres = next;
+    }
+    merge_close(px, centres)
+}
+
+/// Join colours closer than [`SAME`] on every channel (weighted by their pixels), closest pair
+/// first, so near-identical shades don't take two places in the palette.
+fn merge_close(px: &[[u8; 3]], mut centres: Vec<[f64; 3]>) -> Vec<[f64; 3]> {
+    let mut counts = vec![0u64; centres.len()];
+    for p in px {
+        if let Some(n) = counts.get_mut(nearest(&centres, *p)) {
+            *n += 1;
+        }
+    }
+    loop {
+        let gap = |a: &[f64; 3], b: &[f64; 3]| a.iter().zip(b).map(|(x, y)| (x - y).abs()).fold(0.0, f64::max);
+        let pair = (0..centres.len())
+            .flat_map(|i| (i + 1..centres.len()).map(move |j| (i, j)))
+            .map(|(i, j)| (gap(&centres[i], &centres[j]), i, j))
+            .filter(|(g, _, _)| *g <= SAME)
+            .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+        let Some((_, i, j)) = pair else { break };
+        let (ni, nj) = (counts[i] as f64, counts[j] as f64);
+        let total = (ni + nj).max(1.0);
+        let (a, b) = (centres[i], centres[j]);
+        centres[i] = [0, 1, 2].map(|c| (a[c] * ni + b[c] * nj) / total);
+        counts[i] += counts[j];
+        centres.remove(j);
+        counts.remove(j);
     }
     centres
 }

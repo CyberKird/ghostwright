@@ -144,6 +144,14 @@ fn palette_finds_the_two_colours_and_their_roles() {
     assert_eq!(colours[0]["role"], "background");
     assert_eq!(v["result"]["tokens"]["color.background"], "#ffffff");
     assert!(v["result"]["contrast"][0]["ratio"].as_f64().unwrap() > 7.0);
+    // Two shades a viewer can't tell apart are one background colour, not two.
+    let shaded = RgbaImage::from_fn(200, 120, |x, y| match boxed(60, 40).get_pixel(x, y) {
+        p if *p == NAVY => NAVY,
+        _ if x < 100 => WHITE,
+        _ => Rgba([253, 253, 253, 255]),
+    });
+    let v = call(&engine(), "image_palette", json!({"path": save("shaded.png", &shaded)}));
+    assert_eq!(v["result"]["colors"].as_array().unwrap().len(), 2, "{}", v["result"]["colors"]);
     // Deterministic: the same picture gives the same palette.
     assert_eq!(super::palette::hexes(&to_image(&gradient(40, 40)), 6), super::palette::hexes(&to_image(&gradient(40, 40)), 6));
 }

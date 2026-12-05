@@ -314,7 +314,14 @@ pub fn image_regions(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     let summary = if rects.is_empty() {
         "No content stands out from the background.".to_string()
     } else {
-        format!("{} region(s), {} likely text, in {} column(s); background {}.", rects.len(), texts, cols.len().max(1), hex_rgb(bg.map(|v| v.round() as u8)))
+        {
+            let columns = match cols.len() {
+                0 => "no columns".to_string(),
+                1 => "1 column".to_string(),
+                n => format!("{n} columns"),
+            };
+            format!("{} region(s), {} likely text, {columns}; background {}.", rects.len(), texts, hex_rgb(bg.map(|v| v.round() as u8)))
+        }
     };
     let mut lims = vec![
         Limitation::new(
