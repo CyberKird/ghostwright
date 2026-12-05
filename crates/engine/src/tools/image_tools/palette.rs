@@ -188,9 +188,10 @@ pub fn image_palette(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     // thin outline round a dark tile holds most of the edge but is not the background), else the
     // colour that holds most of the edge. `sw` is sorted by area, largest first.
     let reaches_edge = |s: &Swatch| s.border as f64 / border_total >= EDGE_HOLD;
-    let bg = sw.iter().position(reaches_edge).unwrap_or_else(|| {
-        sw.iter().enumerate().max_by(|a, b| a.1.border.cmp(&b.1.border).then(b.0.cmp(&a.0))).map_or(0, |(i, _)| i)
-    });
+    let bg = sw
+        .iter()
+        .position(reaches_edge)
+        .unwrap_or_else(|| sw.iter().enumerate().max_by(|a, b| a.1.border.cmp(&b.1.border).then(b.0.cmp(&a.0))).map_or(0, |(i, _)| i));
     let bg_rgb = sw.get(bg).map_or([255, 255, 255], |s| s.rgb);
     let roles: Vec<&str> = sw
         .iter()
