@@ -14,6 +14,8 @@ const WORK: u32 = 160;
 /// Pixels more transparent than this are left out.
 const MIN_ALPHA: u8 = 128;
 const ROUNDS: usize = 12;
+/// The share of the frame's edge a colour needs to count as reaching it.
+const EDGE_HOLD: f64 = 0.05;
 /// Colours whose channels all differ by at most this are one colour (anti-aliasing, compression).
 const SAME: f64 = 6.0;
 
@@ -155,6 +157,8 @@ pub fn image_palette(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     if opaque.is_empty() {
         return Err(ToolError::invalid(format!("{} is fully transparent: it has no colours to read", pic.name)));
     }
+    // The frame's edge is a thin band, so a one pixel outline does not take all of it.
+    let margin = (w.min(h) / 32).max(2);
     let centres = cluster(&opaque, k);
     let rgb_of = |c: &[f64; 3]| c.map(|v| v.round().clamp(0.0, 255.0) as u8);
     let mut sw: Vec<Swatch> = centres.iter().map(|c| Swatch { rgb: rgb_of(c), pixels: 0, border: 0, edge: 0 }).collect();
@@ -166,7 +170,7 @@ pub fn image_palette(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
             let Some(Some(l)) = label.get(y * w + x).copied() else { continue };
             let Some(s) = sw.get_mut(l) else { continue };
             s.pixels += 1;
-            if x == 0 || y == 0 || x + 1 == w || y + 1 == h {
+            if x < margin || y < margin || x + margin >= w || y + margin >= h {
                 s.border += 1;
             }
             let other = |nx: usize, ny: usize| label.get(ny * w + nx).copied().flatten().is_some_and(|o| o != l);
@@ -180,8 +184,13 @@ pub fn image_palette(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, Too
     let total = opaque.len() as f64;
     let border_total = sw.iter().map(|s| s.border).sum::<u64>().max(1) as f64;
 
-    // Background: the colour that holds most of the frame's edge, else the largest.
-    let bg = sw.iter().enumerate().max_by(|a, b| a.1.border.cmp(&b.1.border).then(b.0.cmp(&a.0))).map_or(0, |(i, _)| i);
+    // Background: the largest colour that reaches the frame's edge in more than a token amount (a
+    // thin outline round a dark tile holds most of the edge but is not the background), else the
+    // colour that holds most of the edge. `sw` is sorted by area, largest first.
+    let reaches_edge = |s: &Swatch| s.border as f64 / border_total >= EDGE_HOLD;
+    let bg = sw.iter().position(reaches_edge).unwrap_or_else(|| {
+        sw.iter().enumerate().max_by(|a, b| a.1.border.cmp(&b.1.border).then(b.0.cmp(&a.0))).map_or(0, |(i, _)| i)
+    });
     let bg_rgb = sw.get(bg).map_or([255, 255, 255], |s| s.rgb);
     let roles: Vec<&str> = sw
         .iter()

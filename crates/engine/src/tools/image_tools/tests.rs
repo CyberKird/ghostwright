@@ -136,6 +136,22 @@ fn crc32(data: &[u8]) -> u32 {
 }
 
 #[test]
+fn a_thin_outline_round_a_tile_is_not_its_background() {
+    // A dark tile with a one pixel lighter outline and a light mark in the middle.
+    let tile = RgbaImage::from_fn(120, 120, |x, y| {
+        if x == 0 || y == 0 || x == 119 || y == 119 {
+            Rgba([60, 60, 70, 255])
+        } else if (50..70).contains(&x) && (50..70).contains(&y) {
+            Rgba([240, 240, 236, 255])
+        } else {
+            Rgba([13, 13, 18, 255])
+        }
+    });
+    let v = call(&engine(), "image_palette", json!({"path": save("tile.png", &tile)}));
+    assert_eq!(v["result"]["tokens"]["color.background"], "#0d0d12", "the area colour, not the outline");
+}
+
+#[test]
 fn palette_finds_the_two_colours_and_their_roles() {
     let v = call(&engine(), "image_palette", json!({"path": save("two.png", &boxed(60, 40))}));
     let colours = v["result"]["colors"].as_array().unwrap();
