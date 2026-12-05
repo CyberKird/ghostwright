@@ -115,7 +115,8 @@ remaining gap is listed as an open unknown the user accepted.
   of a program (minutes, hours for a big game), `video_decompose` with voice separation, rebuilds by a
   coding agent. Say what is slow before you start it.
 - Deep mode (reading inside a target) needs the user's OK. Never switch it on yourself.
-- Images, 3D models and videos the person hands you are read only from the paths they give.
+- Pictures are read only from the paths the person gives, in either mode. In Clean room a video must be one the
+  person added to the project; the 3D model tools (`assets_model_inspect`, `assets_models_compare`) need Deep mode.
 
 ## Consent and safety
 

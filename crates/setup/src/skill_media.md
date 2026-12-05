@@ -41,6 +41,9 @@ from a frame into notes.
 
 ## 3D models (`assets_model_inspect`, `assets_models_compare`)
 
+These need Deep mode (a model's meshes and materials are the asset itself); a refusal says `clean_room`,
+so ask the person before switching it on.
+
 Reads .gltf (with embedded data), .glb, .obj (+ .mtl), .stl (ascii and binary) and .ply (ascii and
 binary). `assets_model_inspect` returns vertices and triangles, bounds and size, a unit guess (a guess,
 and it says so), meshes and nodes, materials, textures, UV sets, normals, skins, morph targets,

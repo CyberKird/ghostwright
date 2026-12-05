@@ -41,7 +41,7 @@ labelled as such in their output.
 - **Clean room** (default): nothing inside the original is read. Ghostwright works from what a visitor
   could see: screenshots, visible text, measured layout, colours, fonts and spacing.
 - **Deep**: every tool is available, for your private use: a program's code and files are read with the
-  built-in engines and Ghidra, a website's JavaScript is read. The picture and 3D model tools are the exception: they read only the file paths you give them, in either mode.
+  built-in engines and Ghidra, a website's JavaScript is read. Three kinds of file have their own rule: the picture tools read only the paths you give them, in either mode; `video_decompose` reads, in Clean room, only videos you added to the project; the 3D model tools need Deep mode, because a model's meshes and materials are the asset itself.
 
 Switch with `ghostwright-cli settings-set --key deep_mode --value true`, or `--deep` for one run.
 This is a rule about what Ghostwright offers; it is not an operating-system sandbox.
