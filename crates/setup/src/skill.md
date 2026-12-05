@@ -1,16 +1,20 @@
 ---
 name: ghostwright
-description: Investigate how shipped software works (programs, apps, packages, firmware, web bundles) with evidence-backed answers through the Ghostwright MCP tools, keeping a durable brief, plan, hypotheses, findings and handoff in the project.
+description: Study how any software, website, game, video, image or 3D model works, with evidence-backed answers through the Ghostwright MCP tools, then check a rebuild against the original. Keeps a durable brief, plan, hypotheses, findings and handoff in the project.
 metadata:
-  version: "2"
+  version: "3"
 ---
 
-# Ghostwright: evidence-first investigation
+# Ghostwright: study anything, rebuild it, prove it matches
 
 Use Ghostwright when an answer depends on something that was *built and shipped*: an executable, a
-library, an app bundle, an APK, an Electron app, a WebAssembly module, firmware, a crash dump or a
-network capture. If you have the source code and the question is about the source, read the source
-instead; that is faster and more direct.
+library, an app bundle, an APK, an Electron app, a WebAssembly module, firmware, a crash dump, a
+network capture, a website, a game, a video, a picture or a 3D model file. If you have the source code
+and the question is about the source, read the source instead; that is faster and more direct.
+
+The same method covers all of them: open or point at the target, measure it with the matching tools,
+record what you saw with evidence ids, and when you rebuild something, check the rebuild against the
+original with a comparison tool and report the measured result, never an impression.
 
 ## Connect only when you need it
 
@@ -76,15 +80,42 @@ findings and a handoff note; use them every time.
 
 | Target | First step |
 |---|---|
-| Native executable or library (ELF, PE, Mach-O) | `core_target_open`, then the overview, search and function tools |
+| Native executable or library (ELF, PE, Mach-O) | `core_target_triage`, then `core_target_open` and the overview, search and function tools. Pseudo-C is much better with Ghidra (Deep mode), see `references/rebuild.md` |
 | Electron app, `.asar`, or a JavaScript bundle | `core_target_open` on the app or archive, then the JavaScript toolset |
 | Android APK / DEX | `core_target_open`, then the Android toolset |
-| .NET assembly | `core_target_open`, then the managed toolset |
+| .NET assembly, Java class or JAR | `core_target_open`, then the managed or Java toolset |
 | WebAssembly, Go, PE resources, firmware, crash dumps | the formats toolset |
+| A website | `web_site_open`, then `web_site_capture` (tokens, breakpoints, layout per width, screenshots); see `references/rebuild.md` |
 | A live web page or Electron window | the browser toolset (observation only) |
+| A game (Unity, Unreal, Godot) | `game_archives_list` and the game tools, then `references/rebuild.md` |
+| A video | `video_decompose`, look at the shot images, `video_review_apply`; see `references/media.md` |
+| A picture, screenshot or design | `image_inspect`, `image_palette`, `image_regions`; see `references/media.md` |
+| A 3D model (.glb, .gltf, .obj, .stl, .ply) | `assets_model_inspect`; see `references/media.md` |
 | Two versions of the same app | open both, then the application toolset's comparison tools |
+| Check a rebuild against its original | `image_compare`, `web_pixels_compare`, `assets_models_compare`, `video_reports_compare`, `rebuild_check` |
 
 If the user says "my app" without naming it, ask which one. Never guess with an example file.
+
+## Quality gates
+
+Say the number and its source, not "looks right". A rebuild is done when its check passes or when the
+remaining gap is listed as an open unknown the user accepted.
+
+- **Website:** `rebuild_check` and `web_pixels_compare` at 3 widths (mobile, tablet, desktop); read the
+  heatmap regions, not only the score.
+- **Picture:** `image_compare` similarity plus the differing regions; check the palette with `image_palette`.
+- **3D model:** `assets_models_compare` (counts, bounds, materials, textures) and the issues list of the rebuilt model.
+- **Video:** `video_reports_compare` on the reference and the rebuilt video (shots, pacing, overlays).
+- **Program or game:** the claim check (`app_rebuild_claim_check`, `app_coverage_evaluate`) and the game's own self-test when it has one.
+- **Always:** every number cites an evidence id; heuristic results are labelled heuristic; what a tool could not judge is written down as an unknown.
+
+## Cost and consent
+
+- Cheap and local: triage, inspect, palette, regions, compare, formats. Slow: the first Ghidra analysis
+  of a program (minutes, hours for a big game), `video_decompose` with voice separation, rebuilds by a
+  coding agent. Say what is slow before you start it.
+- Deep mode (reading inside a target) needs the user's OK. Never switch it on yourself.
+- Images, 3D models and videos the person hands you are read only from the paths they give.
 
 ## Consent and safety
 
@@ -106,3 +137,9 @@ If the user says "my app" without naming it, ask which one. Never guess with an 
 
 Before you finish: mark each plan step done or blocked, make sure every conclusion in your answer
 matches a recorded finding, list what is still unknown, and write the handoff.
+
+## Reference files
+
+- `references/media.md`: video, image and 3D model playbooks (step by step, with the traps).
+- `references/rebuild.md`: the rebuild loop, websites, games, programs and Ghidra.
+- `references/recovery.md`: connection problems and the command-line fallback.

@@ -7,17 +7,19 @@ use std::path::{Path, PathBuf};
 /// Folder name under each skills directory.
 pub const SKILL_DIR: &str = "ghostwright";
 /// Bumped whenever the skill text changes.
-pub const SKILL_VERSION: &str = "2";
+pub const SKILL_VERSION: &str = "3";
 /// How an installed SKILL.md identifies itself as ours.
 pub const SKILL_PREFIX: &str = "---\nname: ghostwright\n";
 const REFERENCE_MARKER: &str = "<!-- ghostwright skill reference -->";
 
 pub const SKILL_MD: &str = include_str!("skill.md");
 pub const RECOVERY_MD: &str = include_str!("skill_recovery.md");
+pub const MEDIA_MD: &str = include_str!("skill_media.md");
+pub const REBUILD_MD: &str = include_str!("skill_rebuild.md");
 
 /// The managed files, relative to `<skills dir>/ghostwright/`.
-pub fn files() -> [(&'static str, &'static str); 2] {
-    [("SKILL.md", SKILL_MD), ("references/recovery.md", RECOVERY_MD)]
+pub fn files() -> [(&'static str, &'static str); 4] {
+    [("SKILL.md", SKILL_MD), ("references/recovery.md", RECOVERY_MD), ("references/media.md", MEDIA_MD), ("references/rebuild.md", REBUILD_MD)]
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -148,7 +150,9 @@ mod tests {
     #[test]
     fn content_is_ours_and_teaches_the_loop() {
         assert!(SKILL_MD.starts_with(SKILL_PREFIX));
-        assert!(RECOVERY_MD.starts_with(REFERENCE_MARKER));
+        for md in [RECOVERY_MD, MEDIA_MD, REBUILD_MD] {
+            assert!(md.starts_with(REFERENCE_MARKER));
+        }
         assert!(SKILL_MD.contains(&format!("version: \"{SKILL_VERSION}\"")));
         for t in [
             "core_investigation_show",
@@ -160,6 +164,12 @@ mod tests {
             "core_handoff_write",
             "core_journal_read",
             "enable_toolset",
+            "video_decompose",
+            "video_review_apply",
+            "image_compare",
+            "assets_model_inspect",
+            "assets_models_compare",
+            "rebuild_check",
         ] {
             assert!(SKILL_MD.contains(t), "{t}");
         }
@@ -169,7 +179,7 @@ mod tests {
     fn install_update_uninstall() {
         let dir = tempfile::tempdir().unwrap();
         assert_eq!(inspect(dir.path()), SkillState::Missing);
-        assert_eq!(install(dir.path()).unwrap().len(), 2);
+        assert_eq!(install(dir.path()).unwrap().len(), 4);
         assert_eq!(inspect(dir.path()), SkillState::Current);
         assert!(install(dir.path()).unwrap().is_empty());
         assert!(plan(dir.path()).iter().all(|a| a.action == "already_current"));
