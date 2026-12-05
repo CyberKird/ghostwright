@@ -49,7 +49,7 @@ Early alpha, like the upstream project it is forked from. What works, what is pa
 next is in [docs/STATUS.md](docs/STATUS.md); the tool-by-tool checklist is
 [docs/tool-status.md](docs/tool-status.md). The additions of this fork (video, pictures, 3D models,
 the Ghidra variable, the skill) were each run through the real command line on sample files and have
-their own tests; the six upstream tests that fail on Windows still fail here, for the same reasons.
+their own tests. Eight upstream tests (Ghidra analysis, command classification and two interface tests) fail on Windows both here and in the untouched upstream commit. A few tests also assume no Ghidra is installed, so run the suite with `GHIDRA_INSTALL_DIR` unset.
 
 **Responsible use.** Use Ghostwright on software you own or are allowed to examine. It never bypasses
 DRM, logins or anti-cheat. Rebuilds recreate layout, style and behaviour from evidence; do not copy
