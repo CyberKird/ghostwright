@@ -372,10 +372,10 @@ the same variable, lost its own provider settings, and failed with "unsupported 
 `config.toml` and restore it after the run instead, and leave the agent's environment as it is.
 
 **A renamed CLI can't start the builder's tools.** To keep a live run's binary from being locked, it
-was copied as `cli-r25.exe`; the CLI finds itself by name (`craft-anything-cli`) to start the
+was copied as `cli-r25.exe`; the CLI finds itself by name (`ghostwright-cli`) to start the
 builder's MCP server, so Claude Code saw no tools and stopped. Copy it under its own name into a
 folder of its own.
-It happened again in a release: the macOS app bundle had only `craft-anything`, with the CLI in
+It happened again in a release: the macOS app bundle had only `ghostwright`, with the CLI in
 a separate zip, so every Claude Code build from the 0.2.0 DMG failed the same way (#91). Every
 package that ships the app ships the CLI beside its executable, and the packaging script runs
 the CLI from the finished package before it's published.
@@ -870,7 +870,7 @@ before running a process rather than starting an agent without the tools its tas
 run's environment, so the builder ran without our tools and fell back to calling the CLI from a shell.
 V2 also names a tool call `id` (V1: `callID`), so every tool event was dropped and the feed stayed empty
 for the whole turn. Use a file in `OPENCODE_CONFIG` with `run --standalone`, and confirm a live run
-reached the server (`mcp connected server=craft-anything` in OpenCode's log), not just that it started.
+reached the server (`mcp connected server=ghostwright` in OpenCode's log), not just that it started.
 
 **A side door to a service the main path avoided.** Runs used `--standalone` so OpenCode's shared
 service never saw them, and #1185 deleted the sessions a stopped turn left. But the model check

@@ -92,7 +92,7 @@ pub(super) fn read(dir: &Path, id: &str) -> Result<Option<Receipt>, ToolError> {
         || value.get("version").and_then(serde_json::Value::as_u64) != Some(u64::from(VERSION))
     {
         return Err(ToolError::new(ErrorCode::NotSupported, "This question's delivery record has an unsupported format or version.")
-            .with_remediation("Keep the record and your reply unchanged. Update Craft Anything before retrying."));
+            .with_remediation("Keep the record and your reply unchanged. Update Ghostwright before retrying."));
     }
     let receipt: Receipt = serde_json::from_value(value)
         .map_err(|_| unreadable(ToolError::new(ErrorCode::GarbledOutput, "This question's delivery record could not be read.")))?;

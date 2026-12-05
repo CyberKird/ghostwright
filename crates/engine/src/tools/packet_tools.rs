@@ -389,7 +389,7 @@ fn engines_tshark_check(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput, 
         (Some(p), Some(v)) => format!("{v} is available at {}. packets_inventory_show will use it; the built-in decoder works without it.", p.display()),
         (Some(p), None) => format!("tshark was found at {} but did not report a version. The built-in decoder works without it.", p.display()),
         (None, _) => format!(
-            "{} That's fine: the packet tools use Craft Anything's built-in decoder.",
+            "{} That's fine: the packet tools use Ghostwright's built-in decoder.",
             super::external_disasm_tools::set_path_problem(ctx, "tshark").unwrap_or_else(|| "Wireshark's tshark is not installed.".into())
         ),
     };

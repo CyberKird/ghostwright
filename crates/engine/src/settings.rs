@@ -123,7 +123,7 @@ pub struct Settings {
     pub runtime_study: bool,
     /// Recently opened projects and targets.
     pub recent: Vec<PathBuf>,
-    /// Where new projects are created; `None` = `Documents/Craft Anything`.
+    /// Where new projects are created; `None` = `Documents/Ghostwright`.
     pub projects_dir: Option<PathBuf>,
     /// More places projects are listed from: folders of projects, or projects started in a folder
     /// the person picked (added when they start one there).
@@ -133,7 +133,7 @@ pub struct Settings {
     pub existing_files: Option<crate::workspace::ExistingFiles>,
     /// Generated game assets: the budget a new project starts with and the picture model.
     pub assets: AssetSettings,
-    /// External MCP servers whose tools are offered as Craft Anything tools (`[[plugins.mcp]]`).
+    /// External MCP servers whose tools are offered as Ghostwright tools (`[[plugins.mcp]]`).
     pub plugins: crate::plugins::PluginSettings,
     /// How builds are checked and when refining stops (`[build]`).
     pub build: BuildSettings,
@@ -384,7 +384,15 @@ pub fn config_dir() -> PathBuf {
     {
         return exe_dir.join("CraftAnythingData");
     }
-    dirs::config_dir().map(|d| d.join("craft-anything")).unwrap_or_else(|| PathBuf::from(".craft-anything"))
+    dirs::config_dir()
+        .map(|d| {
+            // A machine that ran the upstream app keeps its settings and engine store: the old
+            // folder is used until a Ghostwright one exists.
+            let own = d.join("ghostwright");
+            let legacy = d.join("craft-anything");
+            if !own.exists() && legacy.is_dir() { legacy } else { own }
+        })
+        .unwrap_or_else(|| PathBuf::from(".ghostwright"))
 }
 
 impl Settings {
@@ -477,7 +485,7 @@ impl Settings {
         let e = match read {
             Ok(s) => {
                 if s.version > SETTINGS_VERSION {
-                    log::warn!("{} is from a newer Craft Anything (version {}); changes won't be saved over it", path.display(), s.version);
+                    log::warn!("{} is from a newer Ghostwright (version {}); changes won't be saved over it", path.display(), s.version);
                 }
                 return s;
             }
@@ -489,7 +497,7 @@ impl Settings {
             .and_then(|t| t.get("version").and_then(toml::Value::as_integer))
             .and_then(|n| u32::try_from(n).ok());
         if let Some(version) = newer.filter(|v| *v > SETTINGS_VERSION) {
-            log::warn!("{} is from a newer Craft Anything (version {version}) and unreadable here ({e}); using defaults without saving", path.display());
+            log::warn!("{} is from a newer Ghostwright (version {version}) and unreadable here ({e}); using defaults without saving", path.display());
             return Settings { version, ..Settings::default() };
         }
         match set_aside(path) {
@@ -565,7 +573,7 @@ impl Settings {
             Err(e) => return Err(ToolError::io(path.display(), e)),
         };
         if current.version > SETTINGS_VERSION || pending.version > SETTINGS_VERSION {
-            return Err(ToolError::new(ErrorCode::BadSettings, "Update Craft Anything to recover settings saved by a newer version."));
+            return Err(ToolError::new(ErrorCode::BadSettings, "Update Ghostwright to recover settings saved by a newer version."));
         }
         pending.ai = current.ai;
         pending.save_to(path)?;
@@ -585,18 +593,18 @@ impl Settings {
     fn save_to_with_dir_permissions(&self, path: &Path, set_private_dir: impl FnOnce(&Path) -> Result<(), ToolError>) -> Result<(), ToolError> {
         if let Some(why) = &self.not_loaded {
             return Err(ToolError::new(ErrorCode::BadSettings, format!("Settings weren't saved: {why}, so these are defaults standing in for it."))
-                .with_remediation("Nothing was written. Make that file readable or move it aside, then start Craft Anything again."));
+                .with_remediation("Nothing was written. Make that file readable or move it aside, then start Ghostwright again."));
         }
         if self.version > SETTINGS_VERSION {
             return Err(ToolError::new(
                 ErrorCode::BadSettings,
-                format!("{} was written by a newer Craft Anything (version {}), so this one doesn't change it.", path.display(), self.version),
+                format!("{} was written by a newer Ghostwright (version {}), so this one doesn't change it.", path.display(), self.version),
             )
-            .with_remediation("Update Craft Anything to change settings, or move config.toml aside to start fresh. Nothing was written."));
+            .with_remediation("Update Ghostwright to change settings, or move config.toml aside to start fresh. Nothing was written."));
         }
         let text = toml::to_string_pretty(self).map_err(|e| ToolError::new(ErrorCode::BadSettings, e.to_string()))?;
         // `config.toml` can hold plugin headers and environment (API keys), so it is owner-only,
-        // as is the folder that holds it (audit: craft-anything #2).
+        // as is the folder that holds it (audit: ghostwright #2).
         if let Some(dir) = path.parent().filter(|dir| !dir.as_os_str().is_empty()) {
             std::fs::create_dir_all(dir).map_err(|e| ToolError::io(dir.display(), e))?;
             set_private_dir(dir)?;

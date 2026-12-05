@@ -1,20 +1,20 @@
-//! Build-time channel and `craft-nightly` profile specification for Craft Anything.
+//! Build-time channel and `craft-nightly` profile specification for Ghostwright.
 
 use craft_nightly::AppProfileSpec;
 pub use craft_nightly::BuildFlavor;
 use std::path::PathBuf;
 
-pub const APP_ID: &str = "craft-anything";
+pub const APP_ID: &str = "ghostwright";
 
 pub const COMPILED: BuildFlavor = if cfg!(craft_anything_nightly_v1) { BuildFlavor::NightlyV1 } else { BuildFlavor::Stable };
 
 pub fn profile_spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: APP_ID,
-        display_name: "Craft Anything",
-        stable_dir_names: &["craft-anything"],
-        stable_package_id: "ai.storyteller.craft-anything",
-        nightly_package_id: "ai.storyteller.craft-anything.nightly",
+        display_name: "Ghostwright",
+        stable_dir_names: &["ghostwright"],
+        stable_package_id: "io.github.cyberkird.ghostwright",
+        nightly_package_id: "io.github.cyberkird.ghostwright.nightly",
         profile_root_env: None,
         forbidden_env_vars: &["CRAFT_ANYTHING_CONFIG_DIR"],
         portable_markers: &["portable.txt"],
@@ -31,7 +31,7 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
             if let Some(base) = std::env::var_os(key).filter(|v| !v.is_empty()) {
                 let path = PathBuf::from(base);
                 if path.is_absolute() {
-                    roots.push(path.join("ArtCraft").join("Craft Anything"));
+                    roots.push(path.join("ArtCraft").join("Ghostwright"));
                 }
             }
         }
@@ -40,11 +40,11 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
 
     #[cfg(target_os = "linux")]
     {
-        let mut roots: Vec<PathBuf> = ["/usr/bin/craft-anything", "/usr/local/bin/craft-anything", "/opt/craft-anything"].map(PathBuf::from).into();
+        let mut roots: Vec<PathBuf> = ["/usr/bin/ghostwright", "/usr/local/bin/ghostwright", "/opt/ghostwright"].map(PathBuf::from).into();
         if let Some(home) = std::env::var_os("HOME").filter(|v| !v.is_empty()) {
             let path = PathBuf::from(home);
             if path.is_absolute() {
-                roots.push(path.join(".var/app/ai.storyteller.craft-anything"));
+                roots.push(path.join(".var/app/io.github.cyberkird.ghostwright"));
             }
         }
         roots
@@ -52,14 +52,14 @@ fn extra_forbidden_roots() -> Vec<PathBuf> {
 
     #[cfg(target_os = "macos")]
     {
-        let mut roots = vec![PathBuf::from("/Applications/Craft Anything.app")];
+        let mut roots = vec![PathBuf::from("/Applications/Ghostwright.app")];
         if let Some(home) = std::env::var_os("HOME").filter(|v| !v.is_empty()) {
             let path = PathBuf::from(home);
             if path.is_absolute() {
                 let library = path.join("Library");
-                roots.push(library.join("Preferences/ai.storyteller.craft-anything.plist"));
-                roots.push(library.join("Saved Application State/ai.storyteller.craft-anything.savedState"));
-                roots.push(path.join("Applications/Craft Anything.app"));
+                roots.push(library.join("Preferences/io.github.cyberkird.ghostwright.plist"));
+                roots.push(library.join("Saved Application State/io.github.cyberkird.ghostwright.savedState"));
+                roots.push(path.join("Applications/Ghostwright.app"));
             }
         }
         roots
@@ -93,7 +93,7 @@ mod tests {
     }
 
     fn absolute() -> &'static str {
-        if cfg!(windows) { r"C:\NightlyData\profiles\craft-anything" } else { "/nightly-data/profiles/craft-anything" }
+        if cfg!(windows) { r"C:\NightlyData\profiles\ghostwright" } else { "/nightly-data/profiles/ghostwright" }
     }
 
     #[test]
@@ -173,12 +173,12 @@ mod tests {
     }
 
     #[test]
-    fn profile_spec_preserves_craft_anything_fences() {
+    fn profile_spec_preserves_ghostwright_fences() {
         let spec = profile_spec();
-        assert_eq!(nightly_flatpak_id(spec.app_id), "ai.storyteller.craft_anything.nightly");
+        assert_eq!(nightly_flatpak_id(spec.app_id), "ai.storyteller.ghostwright.nightly");
         assert!(spec.forbidden_env_vars.contains(&"CRAFT_ANYTHING_CONFIG_DIR"));
         assert!(spec.portable_markers.contains(&"portable.txt"));
-        assert!(spec.stable_dir_names.contains(&"craft-anything"));
+        assert!(spec.stable_dir_names.contains(&"ghostwright"));
 
         let tmp = tempfile::tempdir().unwrap();
         let root = std::fs::canonicalize(tmp.path()).unwrap();

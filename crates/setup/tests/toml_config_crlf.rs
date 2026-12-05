@@ -7,7 +7,7 @@ fn crlf(s: &str) -> String {
 }
 
 fn cli() -> [String; 2] {
-    ["/b/craft-anything-cli".to_string(), "mcp".to_string()]
+    ["/b/ghostwright-cli".to_string(), "mcp".to_string()]
 }
 
 /// A TOML config saved with Windows line endings keeps them when setup adds our entry, and

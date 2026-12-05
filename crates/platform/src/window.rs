@@ -47,7 +47,7 @@ fn permission_result(allowed: bool) -> Result<(), ToolError> {
     }
     Err(ToolError::new(ErrorCode::NoPermission, "The program wasn't started: this app can't see windows without Screen Recording permission.")
         .with_remediation(
-            "Allow the app running Craft Anything in System Settings → Privacy & Security → Screen Recording, restart that app, then run this again.",
+            "Allow the app running Ghostwright in System Settings → Privacy & Security → Screen Recording, restart that app, then run this again.",
         ))
 }
 

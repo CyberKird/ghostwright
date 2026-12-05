@@ -29,7 +29,7 @@ impl AgentAdapter for OpenCode {
         Ok(Some(("OPENCODE_CONFIG", path.to_string_lossy().into_owned())))
     }
 
-    /// The remote helper is the same `craft-anything-cli` the local check starts; a build must
+    /// The remote helper is the same `ghostwright-cli` the local check starts; a build must
     /// not spend hours then find the remote helper missing. A missing program stops with the fix.
     fn check_remote_tool_server(&self, host: &str, stop: &CancelToken) -> Result<(), ToolError> {
         remote_check(host, Some(stop))
@@ -46,7 +46,7 @@ impl AgentAdapter for OpenCode {
         if !output.success {
             return Err(remote_failure(host, &output));
         }
-        Ok(Some(("OPENCODE_CONFIG", format!("~/.cache/craft-anything/{name}"))))
+        Ok(Some(("OPENCODE_CONFIG", format!("~/.cache/ghostwright/{name}"))))
     }
 
     /// Discover enabled chat models and thinking variants from the selected local or SSH installation.
@@ -138,7 +138,7 @@ impl AgentAdapter for OpenCode {
     /// OpenCode 1.x has no `--standalone` and rejects it, so it's refused before it runs (#1111).
     fn missing_flags_error(&self) -> Option<(&'static str, &'static str)> {
         Some((
-            "This OpenCode's `run --help` doesn't list --standalone, so it looks like OpenCode 1.x. Craft Anything needs OpenCode 2.",
+            "This OpenCode's `run --help` doesn't list --standalone, so it looks like OpenCode 1.x. Ghostwright needs OpenCode 2.",
             "Install OpenCode 2 (`npm install -g @opencode/cli`) and remove the old `opencode-ai` package, or choose the OpenCode 2 program in Settings → AI.",
         ))
     }
@@ -202,7 +202,7 @@ impl AgentAdapter for OpenCode {
     }
 }
 
-/// OpenCode permission rules that keep a builder's own edit tool off Craft Anything's records
+/// OpenCode permission rules that keep a builder's own edit tool off Ghostwright's records
 /// (craft.json, feed.json, inbox/…, [`OWN_NAMES`] but checks/, where it keeps its notes), in
 /// either layout: app/ beside them, or the app in the project folder itself. A `--auto` builder
 /// never asks us, but a configured deny holds under `--auto`. Paths in the project are matched
@@ -235,7 +235,7 @@ fn config_content(mcp: &McpCommand, access: Access) -> String {
 fn config_name(content: &str) -> String {
     let mut hash = std::collections::hash_map::DefaultHasher::new();
     std::hash::Hash::hash(content, &mut hash);
-    format!("craft-anything-opencode-{:016x}.json", std::hash::Hasher::finish(&hash))
+    format!("ghostwright-opencode-{:016x}.json", std::hash::Hasher::finish(&hash))
 }
 
 /// Every byte as an octal escape for a POSIX `printf` format string, so no byte in `bytes` can
@@ -256,7 +256,7 @@ fn octal_escape(bytes: &[u8]) -> String {
 fn remote_prepare_line(name: &str, content: &str) -> String {
     let escaped = octal_escape(content.as_bytes());
     format!(
-        "command -v craft-anything-cli >/dev/null && mkdir -p \"$HOME/.cache/craft-anything\" && printf '{escaped}' > \"$HOME/.cache/craft-anything/{name}.tmp.$$\" && chmod 600 \"$HOME/.cache/craft-anything/{name}.tmp.$$\" && mv \"$HOME/.cache/craft-anything/{name}.tmp.$$\" \"$HOME/.cache/craft-anything/{name}\""
+        "command -v ghostwright-cli >/dev/null && mkdir -p \"$HOME/.cache/ghostwright\" && printf '{escaped}' > \"$HOME/.cache/ghostwright/{name}.tmp.$$\" && chmod 600 \"$HOME/.cache/ghostwright/{name}.tmp.$$\" && mv \"$HOME/.cache/ghostwright/{name}.tmp.$$\" \"$HOME/.cache/ghostwright/{name}\""
     )
 }
 
@@ -388,7 +388,7 @@ mod tests {
     use super::*;
 
     fn args(builder: bool, options: &BackendOptions) -> Vec<String> {
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         OpenCode.args(&ArgsCx {
             options,
             prompt: "make a game",
@@ -516,11 +516,11 @@ mod tests {
 
     #[test]
     fn native_runs_get_the_tool_server_from_a_config_file() {
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         let (var, path) = OpenCode.mcp_env(&mcp, Access::Build).unwrap().unwrap();
         assert_eq!(var, "OPENCODE_CONFIG");
         let v: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-        assert_eq!(v["mcp"][MCP_NAME]["command"], json!(["craft-anything-cli", "mcp"]));
+        assert_eq!(v["mcp"][MCP_NAME]["command"], json!(["ghostwright-cli", "mcp"]));
         assert!(v["permissions"].is_array(), "the file a builder is handed has the records fenced");
         let options = BackendOptions { cli_model: Some("test/model".into()), ..Default::default() };
         assert!(OpenCode.check_native_options(&options, None).is_ok());
@@ -528,10 +528,10 @@ mod tests {
 
     #[test]
     fn the_tool_server_config_and_name_are_stable() {
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into(), "--clean-room".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into(), "--clean-room".into()], notes: None };
         let content = config_content(&mcp, Access::CleanRoomBuild);
         assert_eq!(content, config_content(&mcp, Access::CleanRoomBuild));
-        assert!(content.contains("craft-anything-cli"));
+        assert!(content.contains("ghostwright-cli"));
         assert!(content.contains("--clean-room"));
         assert_eq!(config_name(&content), config_name(&content));
         let other = config_content(&McpCommand { command: "other".into(), args: vec![], notes: None }, Access::CleanRoomBuild);
@@ -558,7 +558,7 @@ mod tests {
 
     #[test]
     fn a_builders_own_edits_cant_reach_our_records() {
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         let rules_for = |access| serde_json::from_str::<Value>(&config_content(&mcp, access)).unwrap()["permissions"].as_array().cloned();
         let rules = rules_for(Access::Build).expect("a builder gets rules");
         assert_eq!(rules_for(Access::CleanRoomBuild), Some(rules.clone()), "in either mode");
@@ -599,9 +599,9 @@ mod tests {
         let missing_bin = root.path().join("missing-bin");
         std::fs::create_dir(&bin).unwrap();
         std::fs::create_dir(&missing_bin).unwrap();
-        // A fake helper on PATH, so `command -v craft-anything-cli` succeeds or fails on purpose.
-        std::fs::write(bin.join("craft-anything-cli"), "#!/bin/sh\nexit 0\n").unwrap();
-        std::fs::set_permissions(bin.join("craft-anything-cli"), std::fs::Permissions::from_mode(0o755)).unwrap();
+        // A fake helper on PATH, so `command -v ghostwright-cli` succeeds or fails on purpose.
+        std::fs::write(bin.join("ghostwright-cli"), "#!/bin/sh\nexit 0\n").unwrap();
+        std::fs::set_permissions(bin.join("ghostwright-cli"), std::fs::Permissions::from_mode(0o755)).unwrap();
         // Keep both paths isolated from any real helper installed on the test machine.
         for utility in ["mkdir", "chmod", "mv"] {
             let installed = craft_anything_platform::which(utility).unwrap();
@@ -611,7 +611,7 @@ mod tests {
         }
 
         let home = root.path().join("home");
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into(), "--clean-room".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into(), "--clean-room".into()], notes: None };
         let content = config_content(&mcp, Access::Build);
         let name = config_name(&content);
         let line = remote_prepare_line(&name, &content);
@@ -631,7 +631,7 @@ mod tests {
         };
         let ok = run(&bin, &home);
         assert!(ok.success, "{}", ok.stderr_text());
-        let target = home.join(".cache/craft-anything").join(&name);
+        let target = home.join(".cache/ghostwright").join(&name);
         assert_eq!(std::fs::read(&target).unwrap(), content.as_bytes());
         assert_eq!(std::fs::metadata(&target).unwrap().permissions().mode() & 0o777, 0o600);
 
@@ -646,13 +646,13 @@ mod tests {
 
     #[test]
     fn the_remote_line_needs_no_input_and_checks_the_helper_first() {
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         let content = config_content(&mcp, Access::Build);
         let name = config_name(&content);
         let line = remote_prepare_line(&name, &content);
-        assert!(line.starts_with("command -v craft-anything-cli "), "{line}");
-        assert!(line.contains("mkdir -p \"$HOME/.cache/craft-anything\""), "{line}");
-        assert!(line.contains(&format!("\"$HOME/.cache/craft-anything/{name}\"")), "{line}");
+        assert!(line.starts_with("command -v ghostwright-cli "), "{line}");
+        assert!(line.contains("mkdir -p \"$HOME/.cache/ghostwright\""), "{line}");
+        assert!(line.contains(&format!("\"$HOME/.cache/ghostwright/{name}\"")), "{line}");
         assert!(line.contains("chmod 600"), "{line}");
         assert!(!line.contains('\n'), "{line}");
         // No byte in the content can end the printf format string: every octet is escaped.

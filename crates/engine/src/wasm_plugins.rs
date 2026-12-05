@@ -1,6 +1,6 @@
 //! WASM component plugins (R1.8 phase 2): each `[[plugins.wasm]]` entry is a component exporting
-//! `craft-anything:plugin/tools` (see `crates/engines/wit/plugin.wit`), whose tools become
-//! Craft Anything tools in a toolset of their own.
+//! `ghostwright:plugin/tools` (see `crates/engines/wit/plugin.wit`), whose tools become
+//! Ghostwright tools in a toolset of their own.
 //!
 //! ```toml
 //! [[plugins.wasm]]
@@ -147,7 +147,7 @@ mod imp {
             let loaded = WasmPlugin::load(&p.path).and_then(|w| {
                 let (has_tools, has_checks) = w.exports()?;
                 if !has_tools && !has_checks {
-                    return Err(ToolError::invalid("it exports neither craft-anything:plugin/tools nor craft-anything:plugin/checks"));
+                    return Err(ToolError::invalid("it exports neither ghostwright:plugin/tools nor ghostwright:plugin/checks"));
                 }
                 let tools = if has_tools { w.describe()? } else { Vec::new() };
                 let found = if has_checks { w.describe_checks()? } else { Vec::new() };

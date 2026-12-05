@@ -1157,9 +1157,9 @@ fn copilot_cli_enforces_mcp_only_and_empty_tool_filters() {
     }
 
     for (access, mut expected) in [
-        (Access::Analyse, vec!["craft-anything-core_target_triage"]),
-        (Access::Build, vec!["craft-anything-core_target_triage"]),
-        (Access::CleanRoomBuild, vec!["craft-anything-core_target_triage"]),
+        (Access::Analyse, vec!["ghostwright-core_target_triage"]),
+        (Access::Build, vec!["ghostwright-core_target_triage"]),
+        (Access::CleanRoomBuild, vec!["ghostwright-core_target_triage"]),
         (Access::Question, vec!["view", "grep", "glob"]),
         (Access::CleanRoomQuestion, Vec::new()),
     ] {

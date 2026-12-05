@@ -4,7 +4,7 @@ use craft_anything_platform::fs::write_atomic_private;
 use std::path::{Path, PathBuf};
 
 fn temporary(dir: &Path, counter: u64) -> PathBuf {
-    dir.join(format!(".craft-anything.tmp-{}-{counter}", std::process::id()))
+    dir.join(format!(".ghostwright.tmp-{}-{counter}", std::process::id()))
 }
 
 #[test]

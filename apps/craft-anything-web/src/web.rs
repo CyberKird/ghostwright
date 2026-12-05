@@ -32,7 +32,7 @@ pub fn start() {
                 options,
                 Box::new(|cc| {
                     if let Some(rs) = &cc.wgpu_render_state {
-                        log::info!("craft-anything-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+                        log::info!("ghostwright-web: wgpu backend {:?}", rs.adapter.get_info().backend);
                     }
                     Viewer::setup(&cc.egui_ctx);
                     let inbox = Inbox::default();
@@ -45,7 +45,7 @@ pub fn start() {
         if let Some(el) = document.get_element_by_id(LOADING_ID) {
             match result {
                 Ok(()) => el.remove(),
-                Err(e) => el.set_inner_html(&format!("<p>Craft Anything failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
+                Err(e) => el.set_inner_html(&format!("<p>Ghostwright failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>")),
             }
         }
     });

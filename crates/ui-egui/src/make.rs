@@ -494,7 +494,7 @@ fn sign_in(app: &mut CraftApp, ui: &mut Ui, url: Option<&str>, from_request: boo
             let hint = tr(if saved {
                 "The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first."
             } else {
-                "A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied."
+                "A browser window opens: sign in there yourself, then close it. Ghostwright never sees your password. The sign-in is kept on this computer and used when this site is studied."
             });
             let free = app.creating.is_none();
             let busy = tr("Wait until the new project is made.");
@@ -545,7 +545,7 @@ fn look_inside(app: &mut CraftApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
     // The app's one setting (the title bar's switch), not this project's: said where it's chosen.
     ui.horizontal_wrapped(|ui| {
-        ui.label(RichText::new(tr("How closely may Craft Anything look at it?")).size(theme::BODY).color(t.text_dim));
+        ui.label(RichText::new(tr("How closely may Ghostwright look at it?")).size(theme::BODY).color(t.text_dim));
         ui.label(RichText::new(tr("For everything you make, like the switch in the title bar.")).size(theme::SMALL).color(t.text_faint));
     });
     ui.add_space(theme::space::SM);
@@ -554,13 +554,13 @@ fn look_inside(app: &mut CraftApp, ui: &mut Ui) {
         widgets::Tile {
             icon: "shield-check",
             label: "Clean room",
-            blurb: "Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.",
+            blurb: "Nothing inside it is read; Ghostwright works from what you can see. Your version gets its own art.",
             on: !deep,
         },
         widgets::Tile {
             icon: "microscope",
             label: "Deep",
-            blurb: "Craft Anything reads its code and files with every tool it has. For your private use.",
+            blurb: "Ghostwright reads its code and files with every tool it has. For your private use.",
             on: deep,
         },
     ];

@@ -87,8 +87,8 @@ fn load(ws: &Workspace) -> Result<Option<QueuedRequest>, ToolError> {
     let mut doc: Value = serde_json::from_slice(&bytes).map_err(unreadable)?;
     let found = doc.get("version").and_then(Value::as_u64).and_then(|v| u32::try_from(v).ok()).ok_or_else(|| unreadable("invalid version"))?;
     if found > VERSION {
-        return Err(ToolError::unsupported("The queued request was saved by a newer Craft Anything and is left unchanged.")
-            .with_remediation("Update Craft Anything before continuing this request."));
+        return Err(ToolError::unsupported("The queued request was saved by a newer Ghostwright and is left unchanged.")
+            .with_remediation("Update Ghostwright before continuing this request."));
     }
     versioned::upgrade(&mut doc, found, 1, STEPS).map_err(unreadable)?;
     let saved: QueuedRequest = serde_json::from_value(doc).map_err(unreadable)?;

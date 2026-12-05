@@ -1,4 +1,4 @@
-//! The Craft Anything desktop app.
+//! The Ghostwright desktop app.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -32,13 +32,13 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 }
 
 fn report_launch_profile_error(error: &str) {
-    eprintln!("Craft Anything launch profile: {error}");
+    eprintln!("Ghostwright launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         let _ = rfd::MessageDialog::new()
-            .set_title("Craft Anything Nightly")
+            .set_title("Ghostwright Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -66,7 +66,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
         let line = if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 {
             nightly_version_line()
         } else {
-            format!("craft-anything {}", env!("CARGO_PKG_VERSION"))
+            format!("ghostwright {}", env!("CARGO_PKG_VERSION"))
         };
         let _ = writeln!(std::io::stdout(), "{line}");
         return None;
@@ -123,7 +123,7 @@ fn main() -> eframe::Result {
     let raw_args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<String> = launch_args.iter().map(|a| a.to_string_lossy().into_owned()).collect();
     if !is_nightly && args.iter().take_while(|a| *a != "--").any(|a| a == "--version" || a == "-V") {
-        println!("craft-anything {}", env!("CARGO_PKG_VERSION"));
+        println!("ghostwright {}", env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
     // A path on the command line (or from "Open with…") opens as the first target.
@@ -157,7 +157,7 @@ fn main() -> eframe::Result {
         Ok(false) => {}
         Err(e) => log::warn!("couldn't save the OpenCode Go session id: {e}"),
     }
-    // Sessions a turn left unfinished when Craft Anything was killed mid-turn (#1115): they are
+    // Sessions a turn left unfinished when Ghostwright was killed mid-turn (#1115): they are
     // otherwise swept at the next agent turn or on uninstall, and the agent's own service can
     // resume one in the meantime. Off this thread: a delete over SSH can wait on a host that's
     // away, and a start must not wait for it.
@@ -175,8 +175,8 @@ fn main() -> eframe::Result {
     }
     log::info!("engine and AI ready; opening the window");
 
-    let window_title = if is_nightly { "Craft Anything Nightly" } else { "Craft Anything" };
-    let app_id = if is_nightly { "ai.storyteller.craft-anything.nightly-v1" } else { "ai.storyteller.craft-anything" };
+    let window_title = if is_nightly { "Ghostwright Nightly" } else { "Ghostwright" };
+    let app_id = if is_nightly { "io.github.cyberkird.ghostwright.nightly-v1" } else { "io.github.cyberkird.ghostwright" };
     let viewport = eframe::egui::ViewportBuilder::default()
         .with_title(window_title)
         .with_app_id(app_id)
@@ -195,7 +195,7 @@ fn main() -> eframe::Result {
     // Apple's icon grid (the full tile looked bigger than other apps', #102). An empty icon keeps
     // the bundle's; no icon at all would bring eframe's own.
     let icon_bytes: &[u8] = if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 {
-        include_bytes!("../../../assets/app-icon/craft-anything-nightly.png")
+        include_bytes!("../../../assets/app-icon/ghostwright-nightly.png")
     } else {
         craft_anything_ui_egui::APP_ICON_PNG
     };
@@ -292,7 +292,7 @@ fn main() -> eframe::Result {
             let retry = String::new();
             let _ = rfd::MessageDialog::new()
                 .set_level(rfd::MessageLevel::Error)
-                .set_title("Craft Anything couldn't open its window")
+                .set_title("Ghostwright couldn't open its window")
                 .set_description(format!(
                     "{e}\n\n{}{retry} What happened is written to {}; please attach it if you report this.",
                     graphics_advice(&e.to_string()),
@@ -361,7 +361,7 @@ fn panic_text(payload: &(dyn std::any::Any + Send)) -> String {
 fn graphics_advice(error: &str) -> &'static str {
     if error.to_lowercase().contains("device is lost") {
         if cfg!(target_os = "macos") {
-            "The Mac's graphics stopped while the window opened. Install the latest macOS update, then try again. If it keeps happening, please report it with the log file (Craft Anything issue #742 covers the Metal shader case)."
+            "The Mac's graphics stopped while the window opened. Install the latest macOS update, then try again. If it keeps happening, please report it with the log file (Ghostwright issue #742 covers the Metal shader case)."
         } else {
             "The graphics driver stopped while the window opened. Update it, then try again. If it keeps happening, set the environment variable CRAFT_ANYTHING_RENDERER=software to draw without the graphics card (slower), and start the app again."
         }
@@ -434,7 +434,7 @@ fn pick_renderer(config: &std::path::Path, last_failed: bool) -> Option<renderer
 fn relaunch(args: &[String]) -> bool {
     let started = std::env::current_exe()
         .map_err(|e| e.to_string())
-        .and_then(|exe| craft_anything_platform::process::Launch::new(&exe).args(args).label("Craft Anything").start().map_err(|e| e.to_string()));
+        .and_then(|exe| craft_anything_platform::process::Launch::new(&exe).args(args).label("Ghostwright").start().map_err(|e| e.to_string()));
     if let Err(e) = &started {
         log::warn!("couldn't start again: {e}");
     }

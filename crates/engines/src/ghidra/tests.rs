@@ -474,9 +474,9 @@ fn ghidra_memory_follows_the_setting_within_its_bounds() {
 
 #[test]
 fn a_dot_free_store_is_given_to_ghidra_as_it_is() {
-    let store = Path::new("/home/u/craft-anything/engines");
+    let store = Path::new("/home/u/ghostwright/engines");
     assert_eq!(ghidra_root(store).unwrap(), store);
-    assert!(has_dot_part(Path::new("/home/u/.config/craft-anything/engines")));
+    assert!(has_dot_part(Path::new("/home/u/.config/ghostwright/engines")));
     assert!(!has_dot_part(store));
 }
 
@@ -506,7 +506,7 @@ impl Drop for LinkGuard {
 #[test]
 fn a_store_under_a_dot_folder_reaches_ghidra_through_a_dot_free_link() {
     let home = tempfile::tempdir().unwrap();
-    let store = home.path().join(".config").join("craft-anything").join("engines");
+    let store = home.path().join(".config").join("ghostwright").join("engines");
     let (_link, root) = LinkGuard::root(&store);
     assert!(!has_dot_part(&root), "{}", root.display());
     assert!(!has_dot_part(&project_cache_dir(&root, &"ab".repeat(32), &"cd".repeat(32))));
@@ -780,7 +780,7 @@ fn unguarded_jump_tables_elf() -> (Vec<u8>, u64, u64) {
 }
 
 /// Real Ghidra, only where `CRAFT_ANYTHING_TEST_GHIDRA` names the engine store holding `ghidra/`
-/// and `jdk/` (the app's is `%APPDATA%/craft-anything/engines`). Its analysis goes to a temp folder.
+/// and `jdk/` (the app's is `%APPDATA%/ghostwright/engines`). Its analysis goes to a temp folder.
 #[test]
 fn live_ghidra_makes_and_decompiles_code_reached_only_through_a_pointer_table() {
     let Some(store) = std::env::var_os("CRAFT_ANYTHING_TEST_GHIDRA").map(PathBuf::from) else { return };

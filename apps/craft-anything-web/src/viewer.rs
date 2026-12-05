@@ -118,7 +118,7 @@ impl Viewer {
                     ui.allocate_ui_with_layout(vec2(width, 0.0), Layout::top_down(Align::Min), |ui| {
                         ui.set_width(width);
                         ui.vertical_centered(|ui| {
-                            centered(ui, RichText::new("Craft Anything").small().color(TEXT_DIM));
+                            centered(ui, RichText::new("Ghostwright").small().color(TEXT_DIM));
                             ui.add_space(4.0);
                             let size = if width < NARROW_COLUMN { 28.0 } else { 32.0 };
                             centered(ui, RichText::new("Inspect a file").heading().size(size));
@@ -139,7 +139,7 @@ impl Viewer {
                         }
                         ui.add_space(20.0);
                         ui.vertical_centered(|ui| {
-                            ui.hyperlink_to("Get the desktop app", "https://github.com/storytold/craft-anything/releases/latest");
+                            ui.hyperlink_to("Get the desktop app", "https://github.com/CyberKird/ghostwright/releases/latest");
                         });
                     });
                     ui.add_space(32.0);

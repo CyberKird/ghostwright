@@ -1,6 +1,6 @@
 [package]
 name = "craft-anything-testkit"
-description = "Test helpers and synthetic sample builders for Craft Anything"
+description = "Test helpers and synthetic sample builders for Ghostwright"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

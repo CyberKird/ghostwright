@@ -1,4 +1,4 @@
-//! Checks from WASM plugins (`craft-anything:plugin/checks`), run after a kind's own checks. A
+//! Checks from WASM plugins (`ghostwright:plugin/checks`), run after a kind's own checks. A
 //! plugin can't read files, so it gets the build as JSON: every file's path and size, and the text
 //! of the files with the extensions it asked for (capped). A plugin that fails to run doesn't fail
 //! the build: its result passes with a note saying why, so the builder isn't sent to fix it.

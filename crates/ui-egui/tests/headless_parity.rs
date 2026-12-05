@@ -2,7 +2,7 @@
 //!
 //! **The rule:** a new action in the app (a `CraftApp` method that does something, a button,
 //! a setting) gets a row in [`ACTIONS`] naming its headless counterpart: a tool id (MCP and
-//! `craft-anything-cli <tool-id-in-kebab-case>`) or a built-in CLI command (`rebuild …`). An
+//! `ghostwright-cli <tool-id-in-kebab-case>`) or a built-in CLI command (`rebuild …`). An
 //! action with no counterpart yet is `Pending`, naming the tool it waits for and the roadmap item;
 //! a pure view action (theme, panels, the palette) is `UiOnly` with the reason.
 //!
@@ -13,7 +13,7 @@
 //! - every `&mut self` method on `CraftApp` is either a row here or in [`PLUMBING`], so a new
 //!   method can't slip in without a decision.
 //!
-//! **RFC-0052.** This table is Craft Anything's parity report for
+//! **RFC-0052.** This table is Ghostwright's parity report for
 //! [RFC-0052](https://github.com/storytold/craft-contrib/blob/main/rfcs/0052-headless-reach.md)'s
 //! `headless:` column, which it already carries in another shape. The mapping ([`rfc0052`]):
 //! `Tool` is `yes` (a registered tool, so the CLI and the MCP server both reach it), and so is a
@@ -29,7 +29,7 @@ use std::path::{Path, PathBuf};
 
 /// How a person does the same thing without the app.
 enum Headless {
-    /// Tool ids (MCP, and the CLI as `craft-anything-cli <id-in-kebab-case>`).
+    /// Tool ids (MCP, and the CLI as `ghostwright-cli <id-in-kebab-case>`).
     Tool(&'static [&'static str]),
     /// A built-in CLI command; `<…>` are arguments, `--flags` must exist.
     Cli(&'static str),
@@ -298,7 +298,7 @@ fn named_tools_exist_and_are_reachable_from_the_cli() {
                 }
                 let cli = id.replace('_', "-");
                 if r.get(&cli).map(|s| s.id) != Some(*id) {
-                    missing.push(format!("{} -> {id}: `craft-anything-cli {cli}` doesn't reach it", act.ui));
+                    missing.push(format!("{} -> {id}: `ghostwright-cli {cli}` doesn't reach it", act.ui));
                 }
             }
         }

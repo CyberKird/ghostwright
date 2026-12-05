@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Ghostwright
+GenericName=Software Explorer
+Comment=Find out how any software works, then craft your own
+Exec=ghostwright %F
+TryExec=ghostwright
+Icon=io.github.cyberkird.ghostwright
+Terminal=false
+StartupNotify=false
+StartupWMClass=io.github.cyberkird.ghostwright
+Categories=Development;Debugger;
+Keywords=reverse engineering;disassembler;binary;analysis;executable;decompiler;inspect;

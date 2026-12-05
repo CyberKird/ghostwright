@@ -27,7 +27,7 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             id: "engines_install",
             title: "Install an engine",
-            summary: "Download and install an engine into Craft Anything's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
+            summary: "Download and install an engine into Ghostwright's own folder: `ghidra` (Deep mode, with its Java), `godot`, or any engine with a pinned download (`adb`, `jadx`…). Every download is checked against its published SHA-256. Unity and Unreal need their vendors' installers and accounts: on Windows the installer (Unity Hub, the Epic Games Launcher) is downloaded, its publisher checked, and opened for the person; elsewhere they get the download page.",
             beginner: "Installs a helper program for you.",
             toolset: Toolset::Setup,
             effects: Effects::ACCESSES_NETWORK.union(Effects::WRITES_FILESYSTEM).union(Effects::LAUNCHES_PROCESS),
@@ -83,7 +83,7 @@ pub fn specs() -> Vec<ToolSpec> {
             id: "plugins_add",
             title: "Add a plugin",
             summary: "Add an external MCP server as a plugin ([[plugins.mcp]] in config.toml): an id, and either a command (a local server, with args, env and cwd) or a url (a remote https server, with headers). A command's program must be on this computer (on PATH, or a path, relative to cwd if given), or nothing is saved. A plugin added here always asks before each call. replace overwrites a plugin with the same id. plugins_test checks that it answers first; run plugins_refresh next to read its tools.",
-            beginner: "Adds an add-on: another program or server whose tools Craft Anything can use.",
+            beginner: "Adds an add-on: another program or server whose tools Ghostwright can use.",
             toolset: Toolset::Setup,
             effects: Effects::WRITES_FILESYSTEM.union(Effects::MUTATES_SESSION),
             requires: Requires::Nothing,

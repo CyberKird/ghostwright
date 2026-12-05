@@ -1,5 +1,5 @@
-//! An example Craft Anything plugin: one tool, `count_words`, that counts the words, lines and
-//! characters of a text. It implements `craft-anything:plugin/tools` from
+//! An example Ghostwright plugin: one tool, `count_words`, that counts the words, lines and
+//! characters of a text. It implements `ghostwright:plugin/tools` from
 //! `crates/engines/wit/plugin.wit` and imports nothing.
 
 use serde_json::{Value, json};

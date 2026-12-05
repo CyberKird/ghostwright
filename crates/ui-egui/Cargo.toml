@@ -1,6 +1,6 @@
 [package]
 name = "craft-anything-ui-egui"
-description = "The Craft Anything egui interface: Beginner and Experienced modes"
+description = "The Ghostwright egui interface: Beginner and Experienced modes"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

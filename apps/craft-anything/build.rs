@@ -1,4 +1,4 @@
-//! Windows only: embed the app icon and version info (VERSIONINFO) into `craft-anything.exe`.
+//! Windows only: embed the app icon and version info (VERSIONINFO) into `ghostwright.exe`.
 //!
 //! On every other target this does nothing for Windows resources. On all targets, the build
 //! channel comes from `CRAFT_ANYTHING_BUILD_CHANNEL`: `nightly-v1` compiles a Nightly build with
@@ -10,8 +10,8 @@ mod build_channel;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=src/build_channel.rs");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/craft-anything.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/craft-anything-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/ghostwright.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/ghostwright-nightly.ico");
     println!("cargo:rerun-if-env-changed=CRAFT_ANYTHING_REQUIRE_WINRES");
     println!("cargo:rerun-if-env-changed=CRAFT_ANYTHING_BUILD_SHA");
     println!("cargo:rerun-if-env-changed=CRAFT_ANYTHING_BUILD_CHANNEL");
@@ -47,14 +47,11 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "CraftAnything Nightly" } else { "Craft Anything" })
-        .set(
-            "FileDescription",
-            if nightly { "Craft Anything Nightly: find out how any software works" } else { "Craft Anything: find out how any software works" },
-        )
+        .set("ProductName", if nightly { "CraftAnything Nightly" } else { "Ghostwright" })
+        .set("FileDescription", if nightly { "Ghostwright Nightly: find out how any software works" } else { "Ghostwright: find out how any software works" })
         .set("LegalCopyright", "Copyright (c) the ArtCraft Team and the Craft Anything contributors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "craft-anything.exe")
-        .set("InternalName", "craft-anything");
+        .set("OriginalFilename", "ghostwright.exe")
+        .set("InternalName", "ghostwright");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);
@@ -64,6 +61,6 @@ fn main() {
             println!("cargo::error=embedding Windows resources failed: {e}");
             return;
         }
-        println!("cargo:warning=craft-anything.exe built without icon/version resources: {e}");
+        println!("cargo:warning=ghostwright.exe built without icon/version resources: {e}");
     }
 }

@@ -1,7 +1,7 @@
 # File formats
 
-The table below lists the files that carry a Craft Anything format version and how older and newer
-versions are handled. When a file has migration steps, Craft Anything parses it into raw JSON or
+The table below lists the files that carry a Ghostwright format version and how older and newer
+versions are handled. When a file has migration steps, Ghostwright parses it into raw JSON or
 TOML, runs the steps up to the current version, then decodes it into Rust types. The step runner
 is `crates/engine/src/versioned.rs`.
 
@@ -11,14 +11,14 @@ is `crates/engine/src/versioned.rs`.
 | `<project>/inbox/build-progress.json` | `engine::workspace::progress` (`BuildProgress`; written only by the rebuild run) | `BUILD_PROGRESS_VERSION` = 2 (`version`; missing = 0; 2 adds `checked`, the round kept while nothing it looked at changes) | brought forward; an absent file starts with no counted turns | the build stops and the record is left unchanged |
 | `<project>/inbox/queued-request.json` | `ai::rebuild::queued_request` (`QueuedRequest`; written before a run joins the queue) | 3 (`version`, required; `message` and original request time `asked`, optional `shown`, `shown_pictures` and `carried_notes` defaulting to empty lists; carried notes record their id and original text, shown text, pictures and known time; schema derived from the record type) | version 1 has no carried-note identities, so separately waiting notes are preserved; versions 1 and 2 have no request time and migrate with the Unix epoch; an absent file means no queued request | the start stops and the record is left unchanged |
 | `config.toml` (`settings::config_dir()`) | `engine::settings` (`Settings`) | `SETTINGS_VERSION` = 2 (`version`; missing = 0; 2 moved `[engines.ghidra] enabled` to `deep_mode`) | brought forward | loaded, never saved over |
-| `<name>.cany/project.toml` | `engine::project` (`ProjectMeta`) | `FORMAT_VERSION` = 1 (`format_version`, required) | brought forward | refused, with "update Craft Anything" |
+| `<name>.cany/project.toml` | `engine::project` (`ProjectMeta`) | `FORMAT_VERSION` = 1 (`format_version`, required) | brought forward | refused, with "update Ghostwright" |
 | `<project>/transcript.json` | `ai::context` (the API builder's conversation) | `TRANSCRIPT_VERSION` = 2 (`{version, deep, history}`; a version-1 transcript counts as Deep) | read as before; one without `deep` is resumed only in Deep | skipped when resuming (see [Newer files](#newer-files)) |
 | `<project>/app/mechanics.json` | `engine::mechanics` (written by the builder, read by `MechanicsCheck`) | `MECHANICS_VERSION` = 1 (`version`; missing = 1) | — | the check fails and says so |
 | `<project>/checks/round-N/self-test.json` | `engine::self_test` (written by the built game's `--self-test`, read by `SelfTestCheck`) | 1 (`version`; missing = 1) | — | the check fails and says so |
 | `<project>/usage.json` | `engine::workspace` (`ProjectUsage`; written by builds and questions) | `USAGE_VERSION` = 2 (`version`; missing = 0; 2 adds `restarted`, so a build that reads up to 1 refuses a restarted record instead of saving it without the mark) | brought forward, saved as current; a version-1 record without `restarted` migrates as `false`, one that has it keeps it; absent `tokens_incomplete` means no missing token counts were recorded | read as far as its fields are known, never written over |
 | `<project>/questions.json` | `engine::questions` (`AskedQuestion`, written by `rebuild_question_ask`) | `QUESTIONS_VERSION` = 1 (`{version, items}`) | read as before | read as far as its fields are known |
 | `<project>/pinned/<n>/pin.json` | `engine::pins` (`Pin`) | `PIN_VERSION` = 3 (`version`; missing = 1, any other value that is not a whole number is refused; 2 records the selected program for a copied direct launch; 3 marks a website's pin, `site`) | brought forward | read as far as its fields are known, never written over (renaming is refused) |
-| `<folder>/standin.json` | `engine::tools::standin_tools` (`analysis::standin::StandIn`; written only by `web_standin_build`) | `STANDIN_VERSION` = 2 (`version`, required; 2 adds each sample's place in the recording, `order`, and `write` for an answer to a write; a version-1 file has neither: its answers replay in turn, and a write gets each one once) | brought forward | refused, with "update Craft Anything", and never written over |
+| `<folder>/standin.json` | `engine::tools::standin_tools` (`analysis::standin::StandIn`; written only by `web_standin_build`) | `STANDIN_VERSION` = 2 (`version`, required; 2 adds each sample's place in the recording, `order`, and `write` for an answer to a write; a version-1 file has neither: its answers replay in turn, and a write gets each one once) | brought forward | refused, with "update Ghostwright", and never written over |
 | `<folder>/craft-pseudocode-export.json` | `engine::tools::program_facts_tools` (`ExportState`; written by `native_source_folder_write`) | `EXPORT_STATE_VERSION` = 2 (`version`, required; 2 records the source of each function) | version 1 records migrate as built-in code, preserving completed files | refused and never written over |
 | `<project>/feed.json` | `engine::feed` (written by the run and answer clients) | `FEED_VERSION` = 6 (`{version, items}`; a bare list = 0; 4 adds `PlanDismissed`; 5 stops open steps at a run's end; 6 adds optional `Ask.submission` delivery identity) | older answers retain their legacy meaning with no submission identity; saved as current | never written over; the conversation is rebuilt from the project for display |
 | `<project>/inbox/<id>.delivery.json` | `engine::inbox::delivery` (written while holding the request's sidecar OS lock) | `format = "craft-anything-inbox-delivery"`, `version = 1`; request id, submission hash, answer hash and `staged`/`delivered` state | absent means no receipt, not proof of delivery | unsupported, malformed, linked, non-regular and oversized records are preserved and the submission is refused |
@@ -183,10 +183,10 @@ the separate project-lifecycle change.
 
 ## Newer files
 
-Craft Anything does not migrate newer files backward when reading them. What happens when saving
+Ghostwright does not migrate newer files backward when reading them. What happens when saving
 depends on the format. `craft.json` and `config.toml` are still read as far as their fields are known,
 so the person can see their project or keep their settings; every save returns a `ToolError` that
-says to update Craft Anything. A newer `craft.json` whose fields can't be read at all is refused the
+says to update Ghostwright. A newer `craft.json` whose fields can't be read at all is refused the
 same way, and a newer `config.toml` that can't be read gives defaults without touching the file.
 A newer `.cany` is refused outright: its evidence layout may have changed in ways we can't
 see.

@@ -1,4 +1,4 @@
-//! Render the Craft Anything UI offscreen (no window) and save PNGs of the main screens.
+//! Render the Ghostwright UI offscreen (no window) and save PNGs of the main screens.
 //!
 //! ```sh
 //! cargo run -p craft-anything-ui-egui --example snapshot -- --out-dir target/snapshots [--scale 2] [--light] [--only NAME] [--width 1440] [--height 900] [--lang fr]
@@ -44,7 +44,7 @@ fn render_then(
             CraftApp::setup_context(&cc.egui_ctx);
             let mut app = make();
             // A made-up folder: the default names the account of whoever renders the pictures.
-            app.settings.projects_dir = Some(PathBuf::from("~/Documents/Craft Anything"));
+            app.settings.projects_dir = Some(PathBuf::from("~/Documents/Ghostwright"));
             if LIGHT.load(std::sync::atomic::Ordering::Relaxed) {
                 app.settings.theme = "studio-light".into();
             }
@@ -486,7 +486,7 @@ fn main() {
         a.builder = Some("Claude Code".into());
         a.extractor = Some("Kimi K3.1 Pro (OpenRouter)".into());
         if error {
-            a.toast("Couldn't save C:/Users/me/AppData/Roaming/craft-anything/config.toml: access is denied.", true);
+            a.toast("Couldn't save C:/Users/me/AppData/Roaming/ghostwright/config.toml: access is denied.", true);
         }
         a
     };

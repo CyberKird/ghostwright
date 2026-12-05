@@ -225,7 +225,7 @@ pub fn duration_words(d: Duration) -> String {
 }
 
 /// The tooltip for usage: what each number is, and what it counts (`counts`, e.g. "Every build
-/// of this project." or "Since Craft Anything opened.").
+/// of this project." or "Since Ghostwright opened.").
 pub fn explain(u: &ProjectUsage, counts: &str) -> String {
     let input = reported_tokens(u.input_tokens, u.tokens_incomplete, true);
     let output = reported_tokens(u.output_tokens, u.tokens_incomplete, true);

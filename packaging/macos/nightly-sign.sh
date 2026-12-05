@@ -2,8 +2,8 @@
 # Trusted signing step for the Apple-silicon Nightly, the stable release's macOS signing route
 # (import-cert.sh, then package.sh's codesign, notarytool and stapler steps):
 #
-#   nightly-sign.sh --arch aarch64 --input /abs/craft-anything-<version>-macos-aarch64-nightly.zip \
-#                   --output /abs/<dir>/craft-anything-<version>-macos-aarch64-nightly.zip
+#   nightly-sign.sh --arch aarch64 --input /abs/ghostwright-<version>-macos-aarch64-nightly.zip \
+#                   --output /abs/<dir>/ghostwright-<version>-macos-aarch64-nightly.zip
 #
 # Input: the unsigned archive nightly.sh made. Output: the same bundle signed with the Developer ID and
 # hardened runtime, notarized, with the ticket stapled into the bundle, zipped without extended
@@ -46,7 +46,7 @@ mac_nightly_require_secrets
 [[ "$(uname -s)" == Darwin ]] || mac_nightly_die 'signing needs macOS (codesign, notarytool, stapler)'
 
 BASE="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-WORK="$(mktemp -d "${BASE%/}/craft-anything-nightly-sign.XXXXXX")"
+WORK="$(mktemp -d "${BASE%/}/ghostwright-nightly-sign.XXXXXX")"
 KEYCHAIN="$WORK/craft-anything-signing.keychain-db"
 cleanup() {
   if [[ -e "$KEYCHAIN" ]]; then security delete-keychain "$KEYCHAIN" >/dev/null 2>&1 || rm -f -- "$KEYCHAIN"; fi

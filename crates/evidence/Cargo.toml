@@ -1,6 +1,6 @@
 [package]
 name = "craft-anything-evidence"
-description = "Evidence records, canonical ids, confidence, unknowns and the error contract for Craft Anything"
+description = "Evidence records, canonical ids, confidence, unknowns and the error contract for Ghostwright"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -38,6 +38,7 @@ pub mod jsonc;
 pub mod keyed_archive;
 pub mod macho;
 pub mod macho_deps;
+pub mod model3d;
 pub mod nib;
 pub mod node_sea;
 pub mod packed;

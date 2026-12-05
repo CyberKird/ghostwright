@@ -120,13 +120,8 @@ same licence; they are not output from the official writer.
 
 ## App icon (`assets/app-icon/`)
 
-The raven, the Crafting Apps' shared icon, made by the ArtCraft team; not open source, used on the
-brand terms below. See `assets/app-icon/LICENSE.txt`.
-
-## Brand (`docs/brand/`)
-
-The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not covered by
-the open-source licence; see `docs/brand/LICENSE-brand.txt`.
+Original artwork for this project, generated from plain geometry; repository licence. See
+`assets/app-icon/LICENSE.txt`. The upstream raven icon and the ArtCraft brand were removed.
 
 ## Optional build-time fonts
 

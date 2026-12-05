@@ -90,7 +90,7 @@ fn no_checkpoint() -> ToolError {
 
 impl ComfyUi {
     fn queue(&self, base: &str, graph: &Value) -> Result<String, ToolError> {
-        let body = json!({"prompt": graph, "client_id": "craft-anything"});
+        let body = json!({"prompt": graph, "client_id": "ghostwright"});
         let (status, text) =
             send(agent(Duration::from_secs(60)).post(&format!("{base}/prompt")).header("Content-Type", "application/json").send(body.to_string()), base)?;
         let v: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
@@ -259,7 +259,7 @@ fn builtin_graph(v: &Vars) -> Value {
             "seed": v.seed, "steps": 25, "cfg": 6.0, "sampler_name": "euler", "scheduler": "normal", "denoise": 1.0,
             "model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0], "latent_image": ["4", 0]}},
         "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}},
-        "7": {"class_type": "SaveImage", "inputs": {"filename_prefix": "craft-anything", "images": ["6", 0]}},
+        "7": {"class_type": "SaveImage", "inputs": {"filename_prefix": "ghostwright", "images": ["6", 0]}},
     })
 }
 
@@ -576,7 +576,7 @@ mod tests {
         assert!(g.url.starts_with("data:image/png;base64,"), "a local server's address means nothing to another service");
         let seen = seen.lock().unwrap();
         let posted: Value = serde_json::from_str(&seen[0].1).unwrap();
-        assert_eq!(posted["client_id"], "craft-anything");
+        assert_eq!(posted["client_id"], "ghostwright");
         let g = &posted["prompt"];
         assert_eq!(g["1"]["inputs"]["ckpt_name"], "sdxl base.safetensors");
         assert_eq!(g["2"]["inputs"]["text"], "a wooden crate");
@@ -584,7 +584,7 @@ mod tests {
         assert_eq!((&g["4"]["inputs"]["width"], &g["4"]["inputs"]["height"]), (&json!(1024), &json!(576)));
         assert_eq!((&g["5"]["inputs"]["steps"], &g["5"]["inputs"]["sampler_name"]), (&json!(25), &json!("euler")));
         assert!(g["5"]["inputs"]["seed"].is_u64());
-        assert_eq!(g["7"]["inputs"]["filename_prefix"], "craft-anything");
+        assert_eq!(g["7"]["inputs"]["filename_prefix"], "ghostwright");
         // The name and folder are percent-encoded in the fetch.
         assert!(seen.iter().any(|(l, _)| l == "GET /view?filename=craft%20anything_00001_.png&subfolder=sub%20dir&type=output"), "{seen:?}");
     }

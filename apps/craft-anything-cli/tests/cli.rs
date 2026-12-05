@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use std::time::Duration;
 
 fn cli(args: &[&str], config: &std::path::Path) -> Output {
-    Process::new(env!("CARGO_BIN_EXE_craft-anything-cli")).args(args).env("CRAFT_ANYTHING_CONFIG_DIR", config).timeout(Duration::from_secs(60)).run().unwrap()
+    Process::new(env!("CARGO_BIN_EXE_ghostwright-cli")).args(args).env("CRAFT_ANYTHING_CONFIG_DIR", config).timeout(Duration::from_secs(60)).run().unwrap()
 }
 
 /// The CLI lists installation-specific depths and refuses unsupported selections using an isolated agent fixture.
@@ -122,7 +122,7 @@ fn ai_tools_reads_changes_and_clears_an_api_backends_tool_list() {
 fn ai_key_reports_replaces_and_forgets_without_printing_the_key() {
     let cfg = tempfile::tempdir().unwrap();
     let run = |args: &[&str], input: &str| {
-        Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+        Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
             .args(args)
             .env("CRAFT_ANYTHING_CONFIG_DIR", cfg.path())
             .env("CRAFT_ANYTHING_NO_KEYCHAIN", "1")
@@ -150,7 +150,7 @@ fn ai_key_reports_replaces_and_forgets_without_printing_the_key() {
     let v: Value = serde_json::from_slice(&status.stdout).unwrap();
     assert_eq!(v["key_saved"], false, "{v}");
 
-    let from_env = Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+    let from_env = Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
         .args(["ai", "key", "OpenAI", "--key-env", "CRAFT_TEST_KEY", "--format", "json"])
         .env("CRAFT_ANYTHING_CONFIG_DIR", cfg.path())
         .env("CRAFT_ANYTHING_NO_KEYCHAIN", "1")
@@ -206,7 +206,7 @@ fn the_cli_inside_an_agent_cant_loosen_a_projects_approvals() {
     let project = ws.root.to_str().unwrap().to_string();
     let args = ["project-approvals-set", "--project", project.as_str(), "--kind", "publish", "--mode", "allow"];
     let run = |agent: bool| {
-        let p = Process::new(env!("CARGO_BIN_EXE_craft-anything-cli")).args(args).env("CRAFT_ANYTHING_CONFIG_DIR", cfg.path());
+        let p = Process::new(env!("CARGO_BIN_EXE_ghostwright-cli")).args(args).env("CRAFT_ANYTHING_CONFIG_DIR", cfg.path());
         let p = if agent { p.env(craft_anything_engine::AGENT_ENV, "1") } else { p };
         p.timeout(Duration::from_secs(60)).run().unwrap()
     };
@@ -265,7 +265,7 @@ fn mcp_over_stdio() {
     .iter()
     .map(|v| format!("{v}\n"))
     .collect::<String>();
-    let out = Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+    let out = Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
         .arg("mcp")
         .env("CRAFT_ANYTHING_CONFIG_DIR", cfg.path())
         .stdin_bytes(input)
@@ -275,7 +275,7 @@ fn mcp_over_stdio() {
     assert!(out.success);
     let msgs: Vec<Value> = out.stdout_text().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     let by_id = |id: u64| msgs.iter().find(|m| m["id"] == json!(id)).unwrap().clone();
-    assert_eq!(by_id(1)["result"]["serverInfo"]["name"], "craft-anything");
+    assert_eq!(by_id(1)["result"]["serverInfo"]["name"], "ghostwright");
     assert!(by_id(2)["result"]["tools"].as_array().unwrap().iter().any(|t| t["name"] == "core_session_show"));
     assert_eq!(by_id(3)["result"]["isError"], false);
 }
@@ -343,7 +343,7 @@ fn raw_binary_open_params_tool_format_and_project_evidence_across_processes() {
 }
 
 fn cli_with_stdin(args: &[&str], config: &std::path::Path, input: &[u8]) -> Output {
-    Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+    Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
         .args(args)
         .env("CRAFT_ANYTHING_CONFIG_DIR", config)
         .stdin_bytes(input.to_vec())
@@ -420,7 +420,7 @@ fn mcp_restricted_mode_cli() {
     .map(|v| format!("{v}\n"))
     .collect::<String>();
 
-    let out = Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+    let out = Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
         .arg("mcp")
         .arg("--restricted")
         .arg("--all-tools")
@@ -474,7 +474,7 @@ fn uninstall_text_shows_why_a_client_blocks_it_and_the_fix() {
     std::fs::create_dir_all(&cursor).unwrap();
     std::fs::write(cursor.join("mcp.json"), [0xffu8, 0xfe, 0x00]).unwrap();
     for format in ["text", "md"] {
-        let mut p = Process::new(env!("CARGO_BIN_EXE_craft-anything-cli"))
+        let mut p = Process::new(env!("CARGO_BIN_EXE_ghostwright-cli"))
             .args(["--format", format, "uninstall"])
             .env("CRAFT_ANYTHING_CONFIG_DIR", home.path().join("config"))
             .env("HOME", home.path())

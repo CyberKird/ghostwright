@@ -1,6 +1,6 @@
 [package]
 name = "craft-anything-setup"
-description = "Connect Craft Anything to coding-agent apps: detect, plan, merge, back up, roll back, doctor"
+description = "Connect Ghostwright to coding-agent apps: detect, plan, merge, back up, roll back, doctor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

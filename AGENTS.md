@@ -63,12 +63,12 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-Craft Anything is a native, pure-Rust app that shows anyone how a piece of software works (programs, apps, files, websites, phones) with evidence-backed answers, then helps them rebuild it. It ships a desktop app (egui), a CLI and an MCP server, all driven by one engine. Display name **Craft Anything**; machine names `craft-anything-*`; bundle id `ai.storyteller.craft-anything`.
+Ghostwright (a fork of Craft Anything) is a native, pure-Rust app that shows anyone how a piece of software works (programs, apps, files, websites, phones) with evidence-backed answers, then helps them rebuild it. It ships a desktop app (egui), a CLI and an MCP server, all driven by one engine. Display name **Ghostwright**; binaries `ghostwright`, `ghostwright-cli`, `ghostwright-web`; crates keep the upstream `craft-anything-*` names so upstream merges stay clean; bundle id `io.github.cyberkird.ghostwright`.
 
 ## Layout
 
 - `crates/`: layers L0-L6, lowest first: evidence and formats (L0), disasm and js (L1), analysis and platform (L2), engines (L3), engine (L4), ai, mcp and setup (L5), ui-egui (L6, the only crate that uses egui, eframe, winit or rfd); testkit has test helpers. `cargo xtask layers` enforces the layering, and new crates are registered in `xtask/src/main.rs`. The full map is in [docs/extending.md](docs/extending.md).
-- `apps/`: `craft-anything` (desktop), `craft-anything-cli` (CLI and `mcp`), `craft-anything-web` (browser viewer).
+- `apps/`: `craft-anything` (desktop, binary `ghostwright`), `craft-anything-cli` (binary `ghostwright-cli`: CLI and `mcp`), `craft-anything-web` (binary `ghostwright-web`).
 - User-visible behaviour is a `ToolSpec` in `crates/engine/src/tools/<area>.rs`; the UI, CLI, MCP and the AI agent dispatch by id. Where each kind of addition goes: [docs/extending.md](docs/extending.md).
 - Headless parity: every app action is a row in `crates/ui-egui/tests/headless_parity.rs` (`Tool`, `Cli`, `Pending` or `UiOnly`). That table is the app's [RFC-0052](https://github.com/storytold/craft-contrib/blob/main/rfcs/0052-headless-reach.md) `headless:` column: `Tool` (and `Cli` `tool <id>`) is `yes`, any other `Cli` row is `partial` (`engine-gap`: the MCP server has no tool for it), `Pending` is `no` (`engine-gap`), `UiOnly` is `no` (`window`); the mapping is written there.
 - The plan is `docs/ROADMAP.md` (open work: `cargo xtask pending`; items have ids `R<milestone>.<n>`, an owner role and `- [ ]` pending changes). Status: `docs/STATUS.md`, `docs/tool-status.md`. Past mistakes and their fixes: [docs/pitfalls.md](docs/pitfalls.md). Private plans may live in `plan/` (gitignored).

@@ -310,7 +310,7 @@ pub fn folder_picked(app: &mut CraftApp, folder: PathBuf) {
     // The tools take paths as text, so a name that isn't text can't be looked through; say so
     // instead of sending a lossy path that names something else.
     let Some(path) = folder.to_str() else {
-        app.toast(tr("That folder's name has characters Craft Anything can't read. Pick another folder."), true);
+        app.toast(tr("That folder's name has characters Ghostwright can't read. Pick another folder."), true);
         return;
     };
     let path = path.to_string();

@@ -19,6 +19,7 @@ pub mod java;
 #[cfg(test)]
 mod known_roots_tests;
 pub mod mcp_client;
+pub mod rea_video;
 pub mod rizin;
 pub mod table;
 pub mod version;

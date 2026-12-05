@@ -1,6 +1,6 @@
-//! An example Craft Anything check plugin: `readme_says_how_to_run` passes when the build has a
+//! An example Ghostwright check plugin: `readme_says_how_to_run` passes when the build has a
 //! README.md at its root that tells a person how to start it. It implements
-//! `craft-anything:plugin/checks` from `crates/engines/wit/plugin.wit`, imports nothing, and asks
+//! `ghostwright:plugin/checks` from `crates/engines/wit/plugin.wit`, imports nothing, and asks
 //! only for `.md` files' text.
 
 use serde_json::{Value, json};

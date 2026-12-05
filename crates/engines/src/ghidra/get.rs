@@ -14,7 +14,7 @@ pub const ID: &str = "ghidra";
 /// The engine store folder the Java for Ghidra is unpacked into; the Java runtime engine is found
 /// there too (the engine table's `Install::Guided::folder`).
 pub const JAVA_FOLDER: &str = "jdk";
-/// The Ghidra release Craft Anything installs (it needs Java 25).
+/// The Ghidra release Ghostwright installs (it needs Java 25).
 pub const VERSION: &str = "12.2";
 /// What the person downloads, for the question we ask first (Ghidra 543 MB + Java 120–140 MB,
 /// rounded up to the next 10 MB).
@@ -87,6 +87,8 @@ pub enum GhidraSource {
     UserFolder,
     /// The managed install in the engine store.
     EngineStore,
+    /// The `GHIDRA_INSTALL_DIR` environment variable, as Ghidra's own tooling sets it.
+    Environment,
     /// An `analyzeHeadless` on PATH.
     Path,
     /// A system package's folder (`/opt/ghidra` on Arch, `/usr/share/ghidra` on Debian).
@@ -103,6 +105,7 @@ impl GhidraSource {
         match self {
             GhidraSource::UserFolder => "the folder set in Settings → Engines".into(),
             GhidraSource::EngineStore => "the engine store".into(),
+            GhidraSource::Environment => "the GHIDRA_INSTALL_DIR variable".into(),
             GhidraSource::Path => "PATH".into(),
             GhidraSource::StandardLocation => "a standard install folder".into(),
             GhidraSource::PackageManager(who) => (*who).to_string(),
@@ -203,6 +206,9 @@ pub fn locate_install_limited(install_dir: Option<&Path>, store: &Path, look_aro
     if !look_around {
         return None;
     }
+    if let Some(launcher) = launcher_from_env(std::env::var_os("GHIDRA_INSTALL_DIR").as_deref()) {
+        return Some(install_of(launcher, GhidraSource::Environment));
+    }
     if let Some(launcher) = crate::find_on_path(host_exes()) {
         return Some(install_of(launcher, GhidraSource::Path));
     }
@@ -214,6 +220,16 @@ pub fn locate_install_limited(install_dir: Option<&Path>, store: &Path, look_aro
     }
     let e = crate::engine(ID)?;
     crate::find_in_known_roots(ID, e.host_exes(), &e.known_root_folders()).map(|launcher| install_of(launcher, GhidraSource::UnpackedFolder))
+}
+
+/// The launcher in the folder `GHIDRA_INSTALL_DIR` names (the Ghidra folder itself, or one level
+/// above it). `value` is passed in so a test needn't touch the process environment.
+fn launcher_from_env(value: Option<&std::ffi::OsStr>) -> Option<PathBuf> {
+    let dir = Path::new(value?);
+    if dir.as_os_str().is_empty() || !dir.is_dir() {
+        return None;
+    }
+    in_root_or_child(dir, launcher)
 }
 
 /// Whether Ghidra is usable on this computer, and when it isn't, why: the one verdict that
@@ -777,7 +793,8 @@ mod tests {
         // None, unless this computer has Ghidra on PATH, from a system package, from Homebrew, or
         // in a usual unpacked folder.
         let e = crate::engine(ID).unwrap();
-        let installed = crate::find_on_path(&[exe]).is_some()
+        let installed = launcher_from_env(std::env::var_os("GHIDRA_INSTALL_DIR").as_deref()).is_some()
+            || crate::find_on_path(&[exe]).is_some()
             || crate::well_known(ID).iter().any(|p| p.is_file())
             || crate::find_in_package_paths(e).is_some()
             || crate::find_in_known_roots(ID, e.host_exes(), &e.known_root_folders()).is_some();
@@ -1377,5 +1394,24 @@ mod tests {
         assert!(can_start_on(&GhidraJava::Override(PathBuf::from("/jdk-25"))));
         assert!(can_start_on(&GhidraJava::OnPath(PathBuf::from("/usr/bin/java"))));
         assert!(can_start_on(&GhidraJava::Unknown(PathBuf::from("/jdk"))));
+    }
+
+    #[test]
+    fn the_install_variable_finds_the_folder_itself_or_the_one_above_it() {
+        let launcher_path = |root: &Path| root.join("support").join(if cfg!(windows) { "analyzeHeadless.bat" } else { "analyzeHeadless" });
+        let dir = tempfile::tempdir().unwrap();
+        let ghidra = dir.path().join("ghidra_12.1.4_PUBLIC");
+        touch(&launcher_path(&ghidra));
+        assert_eq!(launcher_from_env(Some(ghidra.as_os_str())), Some(launcher_path(&ghidra)), "the folder itself");
+        assert_eq!(launcher_from_env(Some(dir.path().as_os_str())), Some(launcher_path(&ghidra)), "a folder holding it");
+    }
+
+    #[test]
+    fn an_unset_empty_or_wrong_install_variable_finds_nothing() {
+        let dir = tempfile::tempdir().unwrap();
+        assert_eq!(launcher_from_env(None), None);
+        assert_eq!(launcher_from_env(Some(std::ffi::OsStr::new(""))), None);
+        assert_eq!(launcher_from_env(Some(dir.path().as_os_str())), None, "a folder with no launcher");
+        assert_eq!(launcher_from_env(Some(dir.path().join("missing").as_os_str())), None);
     }
 }

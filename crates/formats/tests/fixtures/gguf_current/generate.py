@@ -74,7 +74,7 @@ def main():
                 quantizer = "gguf-py/gguf/quants.py quantizer"
             path = temporary / f"{label}.gguf"
             writer = gguf.GGUFWriter(str(path), "llama")
-            writer.add_name("Craft Anything quantized-layout fixture")
+            writer.add_name("Ghostwright quantized-layout fixture")
             file_type = getattr(gguf.LlamaFileType, "MOSTLY_" + ("MXFP4_MOE" if label == "MXFP4" else label))
             writer.add_file_type(file_type)
             writer.add_tensor("audit.weight", packed, raw_dtype=kind)

@@ -103,7 +103,7 @@ pub(super) fn own_build_check(
     match stacks::toolchain_for(stack, toolchain, app).filter(|_| engine.is_none()) {
         Some(tool) => own_build(app, tool, stop, env),
         None if engine.is_some() || static_site(app) => build_check(app, place, stack, toolchain, editor, stop, env),
-        None => Ok((true, "Nothing was built: Craft Anything doesn't know how to build this kind of project.".into())),
+        None => Ok((true, "Nothing was built: Ghostwright doesn't know how to build this kind of project.".into())),
     }
 }
 
@@ -145,7 +145,7 @@ pub(super) fn own_tests_check(
     stop: &CheckStop,
     env: &[(&str, &OsStr)],
 ) -> Result<(OwnTestsOutcome, String), ToolError> {
-    let Some(tool) = tool else { return Ok((OwnTestsOutcome::Skipped, "No tests ran: Craft Anything doesn't know how to test this kind of project.".into())) };
+    let Some(tool) = tool else { return Ok((OwnTestsOutcome::Skipped, "No tests ran: Ghostwright doesn't know how to test this kind of project.".into())) };
     let says_none = |text: &str| tool.no_tests.iter().find(|n| text.contains(n.as_str())).cloned();
     if let Some(name) = &tool.test_script {
         // shortcut: `workspaces=true` in .npmrc can give a root with no script tests; they aren't

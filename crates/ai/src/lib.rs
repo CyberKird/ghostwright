@@ -739,7 +739,7 @@ impl AiHub {
         match name {
             Some(n) if cfg.get(n).is_none() => {
                 return Err(
-                    ToolError::invalid(format!("No AI backend named {n:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+                    ToolError::invalid(format!("No AI backend named {n:?}")).with_remediation("See `ghostwright-cli ai list`, or add one in Settings → AI.")
                 );
             }
             Some(n) => {
@@ -1049,7 +1049,7 @@ impl AiHub {
     pub fn set_requests_per_minute(&self, name: &str, rate: u32) -> Result<Option<u32>, ToolError> {
         let mut config = self.config_to_change()?;
         let entry = config.backends.iter_mut().find(|entry| entry.config.name == name).ok_or_else(|| {
-            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `ghostwright-cli ai list`, or add one in Settings → AI.")
         })?;
         Self::api_request_rate(entry)?;
         let requested = Some(rate).filter(|rate| *rate != 0);
@@ -1072,7 +1072,7 @@ impl AiHub {
     pub fn set_tool_list(&self, name: &str, list: ToolList) -> Result<ToolList, ToolError> {
         let mut config = self.config_to_change()?;
         let entry = config.backends.iter_mut().find(|entry| entry.config.name == name).ok_or_else(|| {
-            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `ghostwright-cli ai list`, or add one in Settings → AI.")
         })?;
         Self::api_only(entry, "tool list")?;
         let requested = Some(list).filter(|l| *l != ToolList::Auto);
@@ -1118,7 +1118,7 @@ impl AiHub {
         let session = self.engine.try_session().ok_or_else(|| ToolError::invalid("The app is busy with another task. Try again in a moment."))?;
         let config = AiConfig::from_table(&session.settings.ai)?;
         let backend = config.get(name).cloned().ok_or_else(|| {
-            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+            ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `ghostwright-cli ai list`, or add one in Settings → AI.")
         })?;
         Ok(ModelContext { backend, directory: session.project.as_ref().map(|p| p.root.clone()) })
     }
@@ -1290,7 +1290,7 @@ impl AiHub {
     }
 
     fn no_backend(name: &str) -> ToolError {
-        ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+        ToolError::invalid(format!("No AI backend named {name:?}")).with_remediation("See `ghostwright-cli ai list`, or add one in Settings → AI.")
     }
 
     /// A backend that is named for a conversation must be on: `ai off` says nothing uses it, and
@@ -1301,7 +1301,7 @@ impl AiHub {
         let e = cfg.get(name).cloned().ok_or_else(|| Self::no_backend(name))?;
         if !e.config.enabled {
             return Err(ToolError::new(ErrorCode::BadSettings, format!("{} is turned off.", e.config.name))
-                .with_remediation("Turn it on in Settings → AI, or run `craft-anything-cli ai on` with its name, then try again."));
+                .with_remediation("Turn it on in Settings → AI, or run `ghostwright-cli ai on` with its name, then try again."));
         }
         Ok(e)
     }
@@ -1410,7 +1410,7 @@ impl AiHub {
     }
 
     /// Start a conversation with the lead backend (or the named one, while it is enabled).
-    /// Keeps any explicitly opened project attached (e.g. `craft-anything-cli --project <dir> chat`).
+    /// Keeps any explicitly opened project attached (e.g. `ghostwright-cli --project <dir> chat`).
     pub fn start(&self, backend: Option<&str>, beginner: bool) -> Result<Box<dyn Conversation>, ToolError> {
         self.start_with_mode(backend, beginner, false)
     }

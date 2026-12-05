@@ -228,7 +228,7 @@ pub fn detected() -> Vec<Detected> {
 fn workspace(slug: &str, name: &str, request: &str, target: TargetRef, status: Status, age_min: u64) -> Workspace {
     let at = craft_anything_engine::inbox::now_ms().saturating_sub(age_min * 60_000);
     Workspace {
-        root: PathBuf::from(format!("/demo/Craft Anything/{slug}")),
+        root: PathBuf::from(format!("/demo/Ghostwright/{slug}")),
         manifest: Manifest {
             version: craft_anything_engine::workspace::MANIFEST_VERSION,
             name: name.into(),

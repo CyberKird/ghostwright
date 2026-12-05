@@ -779,8 +779,9 @@ pub fn rename(ws: &Workspace, id: u32, name: &str) -> Result<Pin, ToolError> {
     let mut pin = get(ws, id)?;
     // Saving would drop the fields this build doesn't know (docs/file-formats.md).
     if pin.version > PIN_VERSION {
-        return Err(ToolError::unsupported("This pin was saved by a newer Craft Anything, so it isn't changed.")
-            .with_remediation("Update Craft Anything to rename it."));
+        return Err(
+            ToolError::unsupported("This pin was saved by a newer Ghostwright, so it isn't changed.").with_remediation("Update Ghostwright to rename it.")
+        );
     }
     pin.name = name.to_string();
     save(ws, &pin)?;

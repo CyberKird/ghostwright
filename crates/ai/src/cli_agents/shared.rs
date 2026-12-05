@@ -249,7 +249,7 @@ mod tests {
     }
 
     /// #2341: a chat explicitly started against project A's `investigation.cany` (`detach = false`,
-    /// e.g. `craft-anything-cli --project <A>/investigation.cany chat`) keeps writing to project A,
+    /// e.g. `ghostwright-cli --project <A>/investigation.cany chat`) keeps writing to project A,
     /// whereas a "Just look inside" chat (`detach = true`) detaches project A and creates its own
     /// `investigations/session-*.cany` while leaving standalone `.cany` projects shared.
     #[test]

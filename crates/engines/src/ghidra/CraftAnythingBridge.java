@@ -1,4 +1,4 @@
-// Craft Anything headless bridge for Ghidra (our own clean-room implementation).
+// Ghostwright headless bridge for Ghidra (our own clean-room implementation).
 //
 // Run as a Ghidra post-script: analyzeHeadless ... -postScript CraftAnythingBridge.java <descriptor>
 //
@@ -220,7 +220,7 @@ public class CraftAnythingBridge extends GhidraScript {
             throw new NotFound("the address is not in executable memory");
         }
         TimeoutTaskMonitor limit = TimeoutTaskMonitor.timeoutIn(CREATE_SECONDS, TimeUnit.SECONDS, monitor);
-        int tx = currentProgram.startTransaction("Craft Anything: function on demand");
+        int tx = currentProgram.startTransaction("Ghostwright: function on demand");
         Function f = null;
         try {
             if (currentProgram.getListing().getInstructionAt(a) == null) {
@@ -253,7 +253,7 @@ public class CraftAnythingBridge extends GhidraScript {
         TimeoutTaskMonitor limit = TimeoutTaskMonitor.timeoutIn(CREATE_SECONDS, TimeUnit.SECONDS, monitor);
         Listing listing = currentProgram.getListing();
         Set<Address> seen = new HashSet<>();
-        int tx = currentProgram.startTransaction("Craft Anything: bound jump tables");
+        int tx = currentProgram.startTransaction("Ghostwright: bound jump tables");
         boolean done = false;
         try {
             // Each round can add code with more tables in it; a few rounds cover real functions.
@@ -282,7 +282,7 @@ public class CraftAnythingBridge extends GhidraScript {
                     }
                     if (!d.guarded) {
                         new JumpTable(jmp.getAddress(), new ArrayList<>(targets), true, 0).writeOverride(f);
-                        println("Craft Anything: bounded the jump table at " + jmp.getAddress() + " to " + targets.size() + " entries");
+                        println("Ghostwright: bounded the jump table at " + jmp.getAddress() + " to " + targets.size() + " entries");
                     }
                     grew = true;
                 }
@@ -292,7 +292,7 @@ public class CraftAnythingBridge extends GhidraScript {
             done = true;
         } catch (Exception e) {
             // Best effort: everything is undone and the decompile goes ahead as it would have.
-            println("Craft Anything: couldn't bound the jump tables in " + f.getName() + ": " + safe(e.getMessage()));
+            println("Ghostwright: couldn't bound the jump tables in " + f.getName() + ": " + safe(e.getMessage()));
         } finally {
             currentProgram.endTransaction(tx, done);
         }

@@ -1,8 +1,8 @@
-//! Connect Craft Anything to coding-agent apps: detect them, plan the change, merge our MCP
+//! Connect Ghostwright to coding-agent apps: detect them, plan the change, merge our MCP
 //! server entry into their config without disturbing anything else (comments included), back up,
 //! verify, roll back on failure, install our skill, check health (`doctor`) and uninstall.
 //!
-//! Typical flow (what `craft-anything-cli setup` does):
+//! Typical flow (what `ghostwright-cli setup` does):
 //! ```no_run
 //! use craft_anything_setup::*;
 //! let host = Host::current();

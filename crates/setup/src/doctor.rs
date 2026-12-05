@@ -42,7 +42,7 @@ impl Check {
 pub struct DoctorRequest {
     /// Only these clients (ids); empty = every detected client.
     pub clients: Vec<String>,
-    /// The CLI to check and self-test; defaults to this machine's `craft-anything-cli`.
+    /// The CLI to check and self-test; defaults to this machine's `ghostwright-cli`.
     pub cli_path: Option<PathBuf>,
     /// Checks computed elsewhere (e.g. AI backend reachability from the CLI).
     pub extra: Vec<Check>,
@@ -88,13 +88,12 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
     // The CLI binary.
     let cli = req.cli_path.clone().or_else(craft_anything_platform::self_cli_path);
     match &cli {
-        Some(p) if p.is_file() => checks.push(Check::new("binary", CheckStatus::Ok, format!("craft-anything-cli is at {}", p.display()))),
-        Some(p) => checks.push(Check::new("binary", CheckStatus::Fail, format!("{} does not exist.", p.display())).fix("Reinstall Craft Anything.")),
-        None => checks.push(
-            Check::new("binary", CheckStatus::Fail, "craft-anything-cli was not found.").fix("Install Craft Anything; the CLI ships next to the desktop app."),
-        ),
+        Some(p) if p.is_file() => checks.push(Check::new("binary", CheckStatus::Ok, format!("ghostwright-cli is at {}", p.display()))),
+        Some(p) => checks.push(Check::new("binary", CheckStatus::Fail, format!("{} does not exist.", p.display())).fix("Reinstall Ghostwright.")),
+        None => checks
+            .push(Check::new("binary", CheckStatus::Fail, "ghostwright-cli was not found.").fix("Install Ghostwright; the CLI ships next to the desktop app.")),
     }
-    let on_path = distinct_programs(craft_anything_platform::which_all("craft-anything-cli"));
+    let on_path = distinct_programs(craft_anything_platform::which_all("ghostwright-cli"));
     if on_path.len() > 1 {
         let list: Vec<String> = on_path.iter().map(|p| p.display().to_string()).collect();
         checks.push(
@@ -117,7 +116,7 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
         if !skill_dirs.contains(&c.skills_dir) {
             skill_dirs.push(c.skills_dir.clone());
         }
-        let setup_cmd = format!("craft-anything-cli setup --client {}", c.id);
+        let setup_cmd = format!("ghostwright-cli setup --client {}", c.id);
         let text = match crate::plan::read_text(&c.config) {
             Ok(Some(t)) => t,
             Ok(None) => {
@@ -138,7 +137,7 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
                     .fix(setup_cmd)
             }
             Ok(Some(e)) if !is_owned_entry(&e) => {
-                Check::new(name, CheckStatus::Warn, format!("{} has a \"craft-anything\" entry that doesn't launch craft-anything-cli.", c.display))
+                Check::new(name, CheckStatus::Warn, format!("{} has a \"ghostwright\" entry that doesn't launch ghostwright-cli.", c.display))
                     .fix(format!("{setup_cmd} (replaces it)"))
             }
             Ok(Some(e)) => {
@@ -150,12 +149,12 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
                     if path.components().count() == 1 { craft_anything_platform::which(&p).is_some() } else { path.is_file() }
                 });
                 if config::is_disabled(c, &text) {
-                    Check::new(name, CheckStatus::Warn, format!("{} lists Craft Anything as disabled.", c.display)).fix(setup_cmd)
+                    Check::new(name, CheckStatus::Warn, format!("{} lists Ghostwright as disabled.", c.display)).fix(setup_cmd)
                 } else if config::entry_turned_off(c, &text) {
-                    Check::new(name, CheckStatus::Warn, format!("{} has Craft Anything turned off (enabled = false).", c.display))
-                        .fix(format!("Set enabled = true (or remove it) under [mcp_servers.craft-anything] in {}.", c.config.display()))
+                    Check::new(name, CheckStatus::Warn, format!("{} has Ghostwright turned off (enabled = false).", c.display))
+                        .fix(format!("Set enabled = true (or remove it) under [mcp_servers.ghostwright] in {}.", c.config.display()))
                 } else if !program_ok {
-                    Check::new(name, CheckStatus::Fail, format!("{} points to a craft-anything-cli that no longer exists.", c.display)).fix(setup_cmd)
+                    Check::new(name, CheckStatus::Fail, format!("{} points to a ghostwright-cli that no longer exists.", c.display)).fix(setup_cmd)
                 } else if desired.as_ref().is_some_and(|d| c.entry_is_current(&e, d)) {
                     Check::new(name, CheckStatus::Ok, format!("{} is connected.", c.display))
                 } else {
@@ -170,10 +169,10 @@ pub fn doctor(host: &Host, req: &DoctorRequest) -> DoctorReport {
     for d in &skill_dirs {
         let name = format!("skill:{}", d.display());
         checks.push(match skill::inspect(d) {
-            SkillState::Current => Check::new(name, CheckStatus::Ok, "The Craft Anything skill is installed and current."),
-            SkillState::Outdated => Check::new(name, CheckStatus::Warn, "The Craft Anything skill is out of date.").fix("craft-anything-cli setup --yes"),
-            SkillState::Missing => Check::new(name, CheckStatus::Info, "The Craft Anything skill isn't installed here.").fix("craft-anything-cli setup --yes"),
-            SkillState::Foreign => Check::new(name, CheckStatus::Warn, "Another skill uses the craft-anything folder name."),
+            SkillState::Current => Check::new(name, CheckStatus::Ok, "The Ghostwright skill is installed and current."),
+            SkillState::Outdated => Check::new(name, CheckStatus::Warn, "The Ghostwright skill is out of date.").fix("ghostwright-cli setup --yes"),
+            SkillState::Missing => Check::new(name, CheckStatus::Info, "The Ghostwright skill isn't installed here.").fix("ghostwright-cli setup --yes"),
+            SkillState::Foreign => Check::new(name, CheckStatus::Warn, "Another skill uses the ghostwright folder name."),
         });
     }
 
@@ -318,7 +317,7 @@ fn ghidra_checks(settings: &craft_anything_engine::Settings, inherited: Option<&
 pub fn mcp_self_test(program: &str, args: &[String], timeout: Duration) -> Check {
     let name = "mcp:self-test";
     let reqs = [
-        json!({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "craft-anything-doctor", "version": env!("CARGO_PKG_VERSION")}}}),
+        json!({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "ghostwright-doctor", "version": env!("CARGO_PKG_VERSION")}}}),
         json!({"jsonrpc": "2.0", "method": "notifications/initialized"}),
         json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}),
     ];
@@ -332,13 +331,13 @@ pub fn mcp_self_test(program: &str, args: &[String], timeout: Duration) -> Check
         .stdin_bytes(input.into_bytes())
         .timeout(timeout)
         .stdout_cap(32 * 1024 * 1024)
-        .label("craft-anything-cli mcp")
+        .label("ghostwright-cli mcp")
         .run()
     {
         Ok(o) => o,
         Err(e) => {
             return Check::new(name, CheckStatus::Fail, format!("The MCP server didn't answer: {}", e.message))
-                .fix(e.remediation.unwrap_or_else(|| "Run this in a terminal to see the error: craft-anything-cli mcp".into()));
+                .fix(e.remediation.unwrap_or_else(|| "Run this in a terminal to see the error: ghostwright-cli mcp".into()));
         }
     };
     let mut init = None;
@@ -353,11 +352,11 @@ pub fn mcp_self_test(program: &str, args: &[String], timeout: Duration) -> Check
     }
     let Some(init) = init else {
         return Check::new(name, CheckStatus::Fail, "The MCP server sent no reply to initialize.")
-            .fix("Run this in a terminal to see the error: craft-anything-cli mcp");
+            .fix("Run this in a terminal to see the error: ghostwright-cli mcp");
     };
     let server = init["result"]["serverInfo"]["name"].as_str().unwrap_or_default();
     let protocol = init["result"]["protocolVersion"].as_str().unwrap_or_default();
-    if server != "craft-anything" || protocol.is_empty() {
+    if server != "ghostwright" || protocol.is_empty() {
         return Check::new(name, CheckStatus::Fail, format!("Unexpected initialize reply (server {server:?}, protocol {protocol:?})."));
     }
     let tools: Vec<&str> =
@@ -380,7 +379,7 @@ mod duplicate_copy_tests {
 
     #[test]
     fn the_same_path_twice_is_one_copy() {
-        let path = PathBuf::from("craft-anything-cli");
+        let path = PathBuf::from("ghostwright-cli");
         assert_eq!(distinct_programs(vec![path.clone(), path.clone()]), [path]);
     }
 
@@ -390,7 +389,7 @@ mod duplicate_copy_tests {
         let dir = tempfile::tempdir().unwrap();
         let real = dir.path().join("usr-bin");
         std::fs::create_dir(&real).unwrap();
-        let name = "craft-anything-cli";
+        let name = "ghostwright-cli";
         let program = real.join(name);
         std::fs::write(&program, "").unwrap();
         let link = dir.path().join("bin");
@@ -502,15 +501,15 @@ mod tests {
 
     #[test]
     fn self_test_against_fake_servers() {
-        let good = r#"cat >/dev/null; echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","serverInfo":{"name":"craft-anything","version":"0"}}}'; echo '{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"core_session_show"}]}}'"#;
+        let good = r#"cat >/dev/null; echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","serverInfo":{"name":"ghostwright","version":"0"}}}'; echo '{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"core_session_show"}]}}'"#;
         assert_eq!(sh(good).status, CheckStatus::Ok);
         let wrong = r#"echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"x","serverInfo":{"name":"other"}}}'"#;
         assert_eq!(sh(wrong).status, CheckStatus::Fail);
         assert_eq!(sh("echo nonsense").status, CheckStatus::Fail);
-        let no_tools = r#"echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"1","serverInfo":{"name":"craft-anything"}}}'"#;
+        let no_tools = r#"echo '{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"1","serverInfo":{"name":"ghostwright"}}}'"#;
         assert_eq!(sh(no_tools).status, CheckStatus::Fail);
         let hang = mcp_self_test("sleep", &["30".to_string()], Duration::from_millis(300));
         assert_eq!(hang.status, CheckStatus::Fail);
-        assert_eq!(mcp_self_test("/no/such/craft-anything-cli", &[], Duration::from_secs(1)).status, CheckStatus::Fail);
+        assert_eq!(mcp_self_test("/no/such/ghostwright-cli", &[], Duration::from_secs(1)).status, CheckStatus::Fail);
     }
 }

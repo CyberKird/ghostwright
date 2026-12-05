@@ -395,7 +395,7 @@ fn file_versions() {
     assert_eq!(v1.routes[0].samples[0].order, None);
     let newer = parse_standin(br#"{"version": 3, "routes": [], "from_the_future": true}"#).unwrap_err();
     assert_eq!(newer.code, ErrorCode::NotSupported);
-    assert!(newer.remediation.as_deref().unwrap_or_default().contains("Update Craft Anything"), "{newer:?}");
+    assert!(newer.remediation.as_deref().unwrap_or_default().contains("Update Ghostwright"), "{newer:?}");
 }
 
 #[test]

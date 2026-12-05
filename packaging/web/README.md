@@ -1,4 +1,4 @@
-# Hosting Craft Anything for the web
+# Hosting Ghostwright for the web
 
 `craft-anything-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
 static site in `craft-anything-web-<version>/`:
@@ -40,7 +40,7 @@ refuses.
 - **Content-Type sniffing:** send `X-Content-Type-Options: nosniff` on all responses. This stops
   browsers from guessing a file's type and ensures `.wasm` and `.js` are only executed under their
   declared MIME types. The `_headers` and `.htaccess` files already set it.
-- **No special isolation headers:** Craft Anything doesn't use `SharedArrayBuffer`, so it doesn't
+- **No special isolation headers:** Ghostwright doesn't use `SharedArrayBuffer`, so it doesn't
   need `Cross-Origin-Opener-Policy` or `Cross-Origin-Embedder-Policy`. If your site already sends
   COEP `require-corp`, also send `Cross-Origin-Resource-Policy: same-origin` (or `cross-origin`
   when the files live on a CDN) on the app's files.
@@ -48,7 +48,7 @@ refuses.
 nginx example:
 
 ```nginx
-location /craft-anything/ {
+location /ghostwright/ {
     types { application/wasm wasm; text/javascript js; text/html html; }
     gzip on;
     gzip_types application/wasm text/javascript text/html;
@@ -63,8 +63,8 @@ Local test: `python3 -m http.server 8767` inside the folder, then open http://lo
 
 ```html
 <iframe
-  src="https://example.com/craft-anything/"
-  title="Craft Anything"
+  src="https://example.com/ghostwright/"
+  title="Ghostwright"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>
@@ -79,7 +79,7 @@ Local test: `python3 -m http.server 8767` inside the folder, then open http://lo
 
 ## Renderer
 
-Craft Anything renders with wgpu: **WebGPU** when the browser has it, otherwise **WebGL2**.
+Ghostwright renders with wgpu: **WebGPU** when the browser has it, otherwise **WebGL2**.
 
 ## Smoke test (headless Chrome)
 
@@ -88,5 +88,5 @@ Headless Chrome has no WebGPU adapter, so it runs on WebGL2 through SwiftShader:
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
   --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1440,900 \
-  --timeout=30000 --screenshot=craft-anything-web.png "http://127.0.0.1:8767/"
+  --timeout=30000 --screenshot=ghostwright-web.png "http://127.0.0.1:8767/"
 ```

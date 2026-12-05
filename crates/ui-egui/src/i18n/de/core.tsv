@@ -110,7 +110,7 @@ Add to a running build	Zu einem laufenden Build hinzufügen
 Added	Hinzugefügt
 Added {n} picture(s). The builder uses them from your next change.	{n} Bild(er) hinzugefügt. Der Builder nutzt sie ab deiner nächsten Änderung.
 Address to file offset	Adresse zu Datei-Offset
-Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	Fügt dem Deep-Modus seinen Dekompilierer hinzu. Craft Anything kann ihn für dich herunterladen und einrichten.
+Adds its decompiler to Deep mode. Ghostwright can download and set it up for you.	Fügt dem Deep-Modus seinen Dekompilierer hinzu. Ghostwright kann ihn für dich herunterladen und einrichten.
 Advanced	Erweitert
 After installing one, look for it again.	Schau nach der Installation noch einmal nach.
 Agent	Agent
@@ -250,7 +250,7 @@ Classes	Klassen
 Claude Code folder (CLAUDE_CONFIG_DIR)	Claude-Code-Ordner (CLAUDE_CONFIG_DIR)
 Clean room	Clean Room
 Clean room / Deep	Clean Room / Deep
-Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	Clean Room liest nie den Code, die Dateien oder den Seitenquelltext des Originals. Der Deep-Modus liest sie mit allen Werkzeugen, die Craft Anything hat.
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Ghostwright has.	Clean Room liest nie den Code, die Dateien oder den Seitenquelltext des Originals. Der Deep-Modus liest sie mit allen Werkzeugen, die Ghostwright hat.
 Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	Clean Room liest nie den Code, die Dateien oder den Seitenquelltext des Originals: Er arbeitet mit dem, was du sehen kannst. Deep liest sie mit allen Werkzeugen und mit Ghidra, wenn es installiert ist. Jeder Befund hält fest, was verwendet wurde.
 Clean room on	Clean Room an
 Clean room or Deep	Clean Room oder Deep
@@ -308,13 +308,13 @@ Couldn't save your settings.	Die Einstellungen konnten nicht gespeichert werden.
 Couldn't start a worker thread: {e}	Ein Arbeits-Thread konnte nicht gestartet werden: {e}
 Couldn't start it.	Konnte nicht gestartet werden.
 Coverage unknown	Abdeckung unbekannt
-Craft Anything	Craft Anything
-Craft Anything can't build with {engine}, so Unity is the closest match.	Craft Anything kann nicht mit {engine} bauen, deshalb ist Unity die nächstbeste Wahl.
-Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Craft Anything oder der Computer wurde während der Arbeit beendet. Alles bisherige bleibt erhalten; „Weiter“ macht dort weiter, wo es aufgehört hat.
-Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything liest seinen Code und seine Dateien mit allen Werkzeugen, die es hat. Für deinen privaten Gebrauch.
-Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything liest Code, Dateien und Seitenquelltext des Originals mit allen Werkzeugen, die es hat, und mit Ghidra, wenn es installiert ist.
-Craft Anything report.md	Craft-Anything-Bericht.md
-Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Die Aufzeichnungen und Prüfungen von Craft Anything sowie alles, was es in app/ gebaut hat, werden gelöscht. Deine eigenen Dateien im Ordner bleiben unverändert.
+Ghostwright	Ghostwright
+Ghostwright can't build with {engine}, so Unity is the closest match.	Ghostwright kann nicht mit {engine} bauen, deshalb ist Unity die nächstbeste Wahl.
+Ghostwright or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	Ghostwright oder der Computer wurde während der Arbeit beendet. Alles bisherige bleibt erhalten; „Weiter“ macht dort weiter, wo es aufgehört hat.
+Ghostwright reads its code and files with every tool it has. For your private use.	Ghostwright liest seinen Code und seine Dateien mit allen Werkzeugen, die es hat. Für deinen privaten Gebrauch.
+Ghostwright reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Ghostwright liest Code, Dateien und Seitenquelltext des Originals mit allen Werkzeugen, die es hat, und mit Ghidra, wenn es installiert ist.
+Ghostwright report.md	Craft-Anything-Bericht.md
+Ghostwright's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	Die Aufzeichnungen und Prüfungen von Ghostwright sowie alles, was es in app/ gebaut hat, werden gelöscht. Deine eigenen Dateien im Ordner bleiben unverändert.
 Crash dump	Absturzabbild
 Create the project	Das Projekt erstellen
 Critical	Kritisch
@@ -507,7 +507,7 @@ Hide the console	Die Konsole ausblenden
 High	Hoch
 Home	Start
 How alike a rebuild must look to the original before refining stops.	Wie ähnlich ein Nachbau dem Original aussehen muss, bevor das Verfeinern aufhört.
-How closely may Craft Anything look at it?	Wie genau darf Craft Anything hinsehen?
+How closely may Ghostwright look at it?	Wie genau darf Ghostwright hinsehen?
 How complete is the rebuild	Wie vollständig ist der Nachbau
 How do I open an app?	Wie öffne ich eine App?
 How do the window and the page talk to each other?	Wie sprechen das Fenster und die Seite miteinander?
@@ -567,7 +567,7 @@ Is there any readable text inside?	Ist darin lesbarer Text enthalten?
 Is this file safe to open?	Ist diese Datei sicher zu öffnen?
 It closed straight away.	Es wurde sofort wieder geschlossen.
 It closed straight away. It said:	Es wurde sofort wieder geschlossen. Es meldete:
-It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Es ist noch nicht auf diesem Computer. Craft Anything kann Ghidra {version} und die nötige Java-Laufzeit (etwa {mb} MB) herunterladen, beide mit den Prüfsummen ihrer Herausgeber abgleichen und in einem eigenen Ordner einrichten. Sonst ändert sich nichts auf deinem Computer.
+It isn't on this computer yet. Ghostwright can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	Es ist noch nicht auf diesem Computer. Ghostwright kann Ghidra {version} und die nötige Java-Laufzeit (etwa {mb} MB) herunterladen, beide mit den Prüfsummen ihrer Herausgeber abgleichen und in einem eigenen Ordner einrichten. Sonst ändert sich nichts auf deinem Computer.
 It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	Es ist noch nicht auf diesem Computer. Installiere Ghidra {version} von der Release-Seite und wähle dann seinen Ordner.
 It's already open.	Es ist bereits geöffnet.
 It's already open. Right-click it to open another copy.	Es ist bereits geöffnet. Rechtsklick darauf, um eine weitere Kopie zu öffnen.
@@ -612,7 +612,7 @@ Last: {what}	Zuletzt: {what}
 Launch an app	Eine App starten
 Leave a few GB for the rest of your computer.	Lass ein paar GB für den Rest deines Computers übrig.
 Leave a path empty to use the managed install. We never need environment variables.	Lass einen Pfad leer, um die verwaltete Installation zu nutzen. Umgebungsvariablen brauchen wir nie.
-Leave empty to use the one Craft Anything sets up.	Leer lassen, um die von Craft Anything eingerichtete zu verwenden.
+Leave empty to use the one Ghostwright sets up.	Leer lassen, um die von Ghostwright eingerichtete zu verwenden.
 Let a project generate assets	Ein Projekt Assets erzeugen lassen
 Let's go	Los geht’s
 Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	Lässt den Builder realistische 3D-Modelle und Texturen für Spiele erzeugen, {model} pro Modell, mit einem Budget von {budget} pro Projekt.
@@ -743,8 +743,8 @@ Not now	Jetzt nicht
 Nothing allowed yet.	Noch nichts erlaubt.
 Nothing found	Nichts gefunden
 Nothing inside it is read.	Darin wird nichts gelesen.
-Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	Darin wird nichts gelesen; Craft Anything arbeitet mit dem, was du sehen kannst. Deine Version bekommt eigene Grafiken.
-Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Im Original wird nichts gelesen: weder Code noch Dateien noch Seitenquelltext. Craft Anything arbeitet mit dem, was du sehen kannst: Bilder, die Seite, wie ein Besucher sie sieht, und das Beobachten beim Ausführen.
+Nothing inside it is read; Ghostwright works from what you can see. Your version gets its own art.	Darin wird nichts gelesen; Ghostwright arbeitet mit dem, was du sehen kannst. Deine Version bekommt eigene Grafiken.
+Nothing inside the original is read: not its code, files or page source. Ghostwright works from what you can see: pictures, the page as a visitor sees it, and watching it run.	Im Original wird nichts gelesen: weder Code noch Dateien noch Seitenquelltext. Ghostwright arbeitet mit dem, was du sehen kannst: Bilder, die Seite, wie ein Besucher sie sieht, und das Beobachten beim Ausführen.
 Nothing made yet. What you make shows up here.	Noch nichts gemacht. Was du machst, erscheint hier.
 Nothing matches the filter.	Nichts passt zum Filter.
 Nothing matches.	Nichts passt.
@@ -867,7 +867,7 @@ Plugin command or address	Plugin-Befehl oder -Adresse
 Plugin id	Plugin-ID
 Plugin removed.	Plugin entfernt.
 Plugins	Plugins
-Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Plugins fügen Werkzeuge hinzu, die Craft Anything wie eigene anbietet: MCP-Server (ein Befehl oder eine Adresse; lies ihre Werkzeuge nach dem Hinzufügen ein) oder WebAssembly-Komponenten (eine .wasm-Datei, die weder deine Dateien noch das Netzwerk berühren kann).
+Plugins add tools Ghostwright offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	Plugins fügen Werkzeuge hinzu, die Ghostwright wie eigene anbietet: MCP-Server (ein Befehl oder eine Adresse; lies ihre Werkzeuge nach dem Hinzufügen ein) oder WebAssembly-Komponenten (eine .wasm-Datei, die weder deine Dateien noch das Netzwerk berühren kann).
 Plugins added here always ask before each call.	Hier hinzugefügte Plugins fragen vor jedem Aufruf nach.
 Plugins read. Their new tools are offered from the next start.	Plugins eingelesen. Ihre neuen Werkzeuge werden ab dem nächsten Start angeboten.
 Preserving software that's no longer supported.	Software erhalten, die nicht mehr unterstützt wird.
@@ -1037,7 +1037,7 @@ Sign in and add the Unity Editor	Melde dich an und füge den Unity Editor hinzu
 Sign in and install Unreal Engine	Melde dich an und installiere Unreal Engine
 Simple	Einfach
 Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	Einfach: Sag, was du willst, und es wird für dich erledigt. Erweitert: jedes Werkzeug, die Belege und die Protokolle.
-Since Craft Anything opened.	Seit dem Start von Craft Anything.
+Since Ghostwright opened.	Seit dem Start von Ghostwright.
 Size	Größe
 Skip setup	Einrichtung überspringen
 Smart contract interface	Smart-Contract-Schnittstelle
@@ -1094,14 +1094,14 @@ Take files out of an Unreal pak	Dateien aus einem Unreal-Pak herausholen
 Take out packed files	Gepackte Dateien herausholen
 Target	Ziel
 Targets	Ziele
-That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	In diesem Ordner liegen schon {names}, wo Craft Anything seine eigenen Dateien ablegt. Wähle einen anderen Ordner oder verschiebe diese zuerst.
+That folder already has {names}, where Ghostwright keeps its own files. Pick another folder, or move those out first.	In diesem Ordner liegen schon {names}, wo Ghostwright seine eigenen Dateien ablegt. Wähle einen anderen Ordner oder verschiebe diese zuerst.
 That folder is already a project, so it's open now.	Dieser Ordner ist schon ein Projekt, deshalb ist er jetzt geöffnet.
 The Rust toolchain (rustup.rs).	Die Rust-Toolchain (rustup.rs).
 The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	Der Builder beantwortet seine Fragen selbst und sagt, was er gewählt hat („Ich habe entschieden: …“), sodass du es ändern kannst.
 The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	Der Builder erstellt die 3D-Modelle und Texturen des Spiels aus Beschreibungen eigener Entwürfe, bezahlt von deinem fal.ai-Konto. Die Modelle sind Low-Poly, damit das Spiel schnell läuft. Ein texturiertes Modell kostet {model} und ein Bild {picture}. Jedes Projekt hat ein Budget von {budget}, und bevor es überschritten wird, wirst du gefragt. Der Schlüssel wird in deinem System-Schlüsselbund gespeichert.
 The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	Der Builder liest sie (Code, Notizen, Bilder) und baut die App in einem neuen App-Ordner daneben. Deine Dateien bleiben unverändert.
 The builder will decide its questions and tell you what it chose.	Der Builder entscheidet seine Fragen selbst und sagt dir, was er gewählt hat.
-The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	Der Builder arbeitet direkt an diesen Dateien und behält, was funktioniert. Craft Anything legt ein paar eigene Aufzeichnungen daneben ab.
+The builder works on these files directly and keeps what works. Ghostwright adds a few records of its own beside them.	Der Builder arbeitet direkt an diesen Dateien und behält, was funktioniert. Ghostwright legt ein paar eigene Aufzeichnungen daneben ab.
 The builder's questions	Die Fragen des Builders
 The builder's questions come to you as cards, and it waits for your answer.	Die Fragen des Builders kommen als Karten zu dir, und er wartet auf deine Antwort.
 The builder's questions will come to you.	Die Fragen des Builders kommen zu dir.
@@ -1215,7 +1215,7 @@ What a program exports	Was ein Programm exportiert
 What a program imports	Was ein Programm importiert
 What are its main parts?	Was sind seine Hauptteile?
 What brings you here?	Was führt dich hierher?
-What can Craft Anything do?	Was kann Craft Anything?
+What can Ghostwright do?	Was kann Ghostwright?
 What data was sent?	Welche Daten wurden gesendet?
 What do you want to look inside?	In was willst du hineinsehen?
 What do you want to make?	Was willst du machen?
@@ -1270,7 +1270,7 @@ Why we ask	Warum wir fragen
 Window / focus info	Fenster-/Fokus-Infos
 Windows resources	Windows-Ressourcen
 Wireshark tools check	Prüfung der Wireshark-Werkzeuge
-Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	Ohne sie nutzt der Deep-Modus den eigenen Dekompilierer von Craft Anything, der gröber ist.
+Without it, Deep mode uses Ghostwright's own decompiler, which is rougher.	Ohne sie nutzt der Deep-Modus den eigenen Dekompilierer von Ghostwright, der gröber ist.
 Work out a copy's size	Die Größe einer Kopie berechnen
 Work out what an installed app is built on	Herausfinden, worauf eine installierte App aufbaut
 Workbench	Werkbank
@@ -1431,12 +1431,12 @@ View	Darstellung
 Window	Fenster
 Help	Hilfe
 Command palette	Befehlspalette
-Craft Anything on GitHub	Craft Anything auf GitHub
+Ghostwright on GitHub	Ghostwright auf GitHub
 Report a problem…	Problem melden …
-Quit Craft Anything	Craft Anything beenden
-About Craft Anything	Über Craft Anything
+Quit Ghostwright	Ghostwright beenden
+About Ghostwright	Über Ghostwright
 Services	Dienste
-Hide Craft Anything	Craft Anything ausblenden
+Hide Ghostwright	Ghostwright ausblenden
 Hide others	Andere ausblenden
 Show all	Alle einblenden
 Close window	Fenster schließen

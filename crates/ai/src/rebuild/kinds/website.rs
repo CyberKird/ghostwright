@@ -22,8 +22,8 @@ pub const ROUTES_FILE: &str = "routes.json";
 pub const STATES_DIR: &str = "states";
 /// These small inventories list the studied pages and controls, not the captured page bodies.
 const MAX_INVENTORY_BYTES: u64 = 1 << 20;
-/// What a new site's builder is told to leave for running it outside Craft Anything.
-pub const HOW_TO_RUN: &str = "Craft Anything serves your built folder itself, so the site needs no dev or start script here. For anyone running it without Craft Anything, write app/README.md saying how: the commands that build it (such as `npm install` and `npm run build`, or none for plain files) and the folder to serve with any static web server (for example `npx serve dist`), since opening index.html straight from the disk may not work.";
+/// What a new site's builder is told to leave for running it outside Ghostwright.
+pub const HOW_TO_RUN: &str = "Ghostwright serves your built folder itself, so the site needs no dev or start script here. For anyone running it without Ghostwright, write app/README.md saying how: the commands that build it (such as `npm install` and `npm run build`, or none for plain files) and the folder to serve with any static web server (for example `npx serve dist`), since opening index.html straight from the disk may not work.";
 
 /// The folder for the states opened at a phone `width`: `states-390`.
 pub fn phone_states_dir(width: u32) -> String {
@@ -80,7 +80,7 @@ fn inventory_absent(path: &Path) -> Result<bool, ToolError> {
 }
 
 fn inventory_error(path: &Path, mut error: ToolError) -> ToolError {
-    error.message = format!("Craft Anything can't read the website study at {}: {}", path.display(), error.message);
+    error.message = format!("Ghostwright can't read the website study at {}: {}", path.display(), error.message);
     error.with_remediation("Keep the recorded files. Restore the named record from a backup, or study the website again before comparing the build.")
 }
 
@@ -263,7 +263,7 @@ impl TargetKind for WebsiteKind {
                 states.join(", ")
             ));
         }
-        // Craft Anything serves the built folder itself, so outside it there was nothing to run (#1590).
+        // Ghostwright serves the built folder itself, so outside it there was nothing to run (#1590).
         if !cx.ws.manifest.own_project() {
             out.push(HOW_TO_RUN.into());
         }

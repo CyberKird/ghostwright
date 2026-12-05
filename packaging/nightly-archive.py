@@ -33,8 +33,8 @@ def checked_entries(root, stage):
     total = 0
     for entry in entries:
         name = entry.name
-        # `craft-anything` is the launcher and `craft-anything-bin` the GUI it starts with the private profile.
-        if name not in {"craft-anything", "craft-anything-bin", "craft-anything-nightly.png"} and not notice(name):
+        # `ghostwright` is the launcher and `ghostwright-bin` the GUI it starts with the private profile.
+        if name not in {"ghostwright", "ghostwright-bin", "ghostwright-nightly.png"} and not notice(name):
             raise ValueError(f"unexpected nightly member: {name}")
         if len(name.encode("utf-8")) > 100:
             raise ValueError(f"nightly member must be a short regular file: {name}")
@@ -45,7 +45,7 @@ def checked_entries(root, stage):
         if name.casefold() in folded:
             raise ValueError(f"case-colliding nightly member: {name}")
         folded.add(name.casefold())
-    required = {"craft-anything", "craft-anything-bin", "craft-anything-nightly.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
+    required = {"ghostwright", "ghostwright-bin", "ghostwright-nightly.png", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md"}
     if not required.issubset({item.name for item in entries}):
         raise ValueError("required GUI/icon/notices missing")
     return entries

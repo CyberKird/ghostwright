@@ -14,7 +14,7 @@ pub struct PlanRequest {
     /// Client ids. Empty (and not `all_detected`) means "refresh the clients that already have our entry".
     pub clients: Vec<String>,
     pub all_detected: bool,
-    /// Program and args to register, e.g. `["/usr/local/bin/craft-anything-cli", "mcp"]`.
+    /// Program and args to register, e.g. `["/usr/local/bin/ghostwright-cli", "mcp"]`.
     pub command: Vec<String>,
     /// Also install the skill into each selected client's skills folder.
     pub include_skill: bool,
@@ -85,11 +85,11 @@ pub fn backup_path(p: &Path) -> PathBuf {
     skill::backup_path(p)
 }
 
-/// The default registration: this machine's `craft-anything-cli` plus `mcp`.
+/// The default registration: this machine's `ghostwright-cli` plus `mcp`.
 pub fn default_command() -> Result<Vec<String>, ToolError> {
     let p = craft_anything_platform::self_cli_path().ok_or_else(|| {
-        ToolError::new(ErrorCode::EngineMissing, "Couldn't find craft-anything-cli.")
-            .with_remediation("Install Craft Anything (the CLI ships next to the app), or pass its path explicitly.")
+        ToolError::new(ErrorCode::EngineMissing, "Couldn't find ghostwright-cli.")
+            .with_remediation("Install Ghostwright (the CLI ships next to the app), or pass its path explicitly.")
     })?;
     Ok(vec![p.display().to_string(), "mcp".into()])
 }

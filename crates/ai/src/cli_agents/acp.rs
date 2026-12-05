@@ -275,7 +275,7 @@ impl AcpCore {
             "protocolVersion": PROTOCOL_VERSION,
             // The agent reads and writes files and runs commands itself, asking us first.
             "clientCapabilities": {"fs": {"readTextFile": false, "writeTextFile": false}, "terminal": false},
-            "clientInfo": {"name": "craft-anything", "version": env!("CARGO_PKG_VERSION")},
+            "clientInfo": {"name": "ghostwright", "version": env!("CARGO_PKG_VERSION")},
         });
         vec![self.request("initialize", params, Pending::Initialize)]
     }
@@ -1071,9 +1071,7 @@ mod tests {
         core.sign_in_fix = super::super::adapter_for("copilot").sign_in_fix();
         core.start();
         let output = events(core.line(r#"{"jsonrpc":"2.0","id":1,"error":{"code":-32000,"message":"Authentication required"}}"#));
-        assert!(
-            matches!(&output[0], AgentEvent::Error { remediation: Some(fix), .. } if fix.contains("copilot login") && fix.contains("restart Craft Anything"))
-        );
+        assert!(matches!(&output[0], AgentEvent::Error { remediation: Some(fix), .. } if fix.contains("copilot login") && fix.contains("restart Ghostwright")));
     }
 
     #[test]
@@ -1112,7 +1110,7 @@ mod tests {
     }
 
     fn core(resume: Option<&str>) -> AcpCore {
-        let mcp = McpCommand { command: "/opt/ca/craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "/opt/ca/ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         AcpCore::new("Gemini", "gemini-cli", "Gemini CLI", PathBuf::from("/w/project"), mcp, resume.map(str::to_string))
     }
 
@@ -1135,7 +1133,7 @@ mod tests {
         let new = sent(&c.line(r#"{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1,"agentCapabilities":{"loadSession":true}}}"#));
         assert_eq!(new[0]["method"], "session/new");
         assert_eq!(new[0]["params"]["cwd"], "/w/project");
-        assert_eq!(new[0]["params"]["mcpServers"][0]["name"], "craft-anything");
+        assert_eq!(new[0]["params"]["mcpServers"][0]["name"], "ghostwright");
         assert!(new[0]["params"]["mcpServers"][0].get("type").is_none(), "only an adapter that asks sends type");
         assert_eq!(new[0]["params"]["mcpServers"][0]["env"], json!([]));
         let prompt = sent(&c.line(r#"{"jsonrpc":"2.0","id":2,"result":{"sessionId":"s-1"}}"#));
@@ -1217,7 +1215,7 @@ mod tests {
 
         // A `session/new` refusal with ACP's auth-required code gets the stored-key fix for an
         // agent that takes one, whatever its message says ("Login required" names no key).
-        let mcp = McpCommand { command: "/opt/ca/craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "/opt/ca/ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         let mut c = AcpCore::new("Devin", "devin", "Devin", PathBuf::from("/w/project"), mcp, None).with_auth(Some(("devin-browser".into(), "sk-test".into())));
         c.start();
         c.line(r#"{"jsonrpc":"2.0","id":1,"result":{"authMethods":[{"id":"devin-browser"}]}}"#);
@@ -1326,7 +1324,7 @@ printf '{"jsonrpc":"2.0","id":%s,"result":{"stopReason":"end_turn"}}\n' "$prompt
 "#;
         std::fs::write(&program, script).unwrap();
         std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
-        let mcp = McpCommand { command: "craft-anything-cli".into(), args: vec!["mcp".into()], notes: None };
+        let mcp = McpCommand { command: "ghostwright-cli".into(), args: vec!["mcp".into()], notes: None };
         let mut c = AcpConversation::new("Scripted ACP", "gemini-cli", program.display().to_string(), vec![recovery.into()], dir.path().into(), mcp, None)
             .with_preamble("P:".into());
         let finish = |c: &mut AcpConversation| {
@@ -1554,7 +1552,7 @@ printf '{"jsonrpc":"2.0","id":%s,"result":{"stopReason":"end_turn"}}\n' "$prompt
         grok.start();
         let typed = sent(&grok.line(r#"{"jsonrpc":"2.0","id":1,"result":{"agentCapabilities":{"loadSession":true}}}"#));
         assert_eq!(typed[0]["params"]["mcpServers"][0]["type"], "stdio");
-        assert_eq!(typed[0]["params"]["mcpServers"][0]["name"], "craft-anything");
+        assert_eq!(typed[0]["params"]["mcpServers"][0]["name"], "ghostwright");
 
         let mut question = core(None);
         question.question = true;

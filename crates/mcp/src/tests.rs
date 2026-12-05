@@ -102,7 +102,7 @@ fn enabling_a_toolset_counts_the_tools_listed() {
 fn numeric_strings_from_an_mcp_caller_are_read_as_numbers() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("image.bin");
-    std::fs::write(&path, b"Craft Anything firmware sample").unwrap();
+    std::fs::write(&path, b"Ghostwright firmware sample").unwrap();
     let mut session = craft_anything_engine::testing::session();
     session.settings.deep_mode = true;
     let engine = Arc::new(Engine::new(session));
@@ -139,7 +139,7 @@ fn initialize_negotiates_version() {
     ]);
     let r = response(&out, 1);
     assert_eq!(r["result"]["protocolVersion"], "2025-03-26");
-    assert_eq!(r["result"]["serverInfo"]["name"], "craft-anything");
+    assert_eq!(r["result"]["serverInfo"]["name"], "ghostwright");
     assert_eq!(r["result"]["capabilities"]["tools"]["listChanged"], true);
     assert_eq!(response(&out, 2)["result"]["protocolVersion"], PROTOCOL_VERSIONS[0]);
     assert_eq!(response(&out, 3)["result"], json!({}));
@@ -175,7 +175,7 @@ fn tool_call_success_and_error_shapes() {
     ]);
     let ok = response(&out, 1);
     assert_eq!(ok["result"]["isError"], false);
-    assert_eq!(ok["result"]["structuredContent"]["result"]["server"]["name"], "craft-anything");
+    assert_eq!(ok["result"]["structuredContent"]["result"]["server"]["name"], "ghostwright");
     let text: Value = serde_json::from_str(ok["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(text, ok["result"]["structuredContent"]);
     let err = response(&out, 2);
@@ -475,7 +475,7 @@ fn restricted_mode_refuses_calling_turned_off_tools() {
             req(5, "tools/call", json!({"name": "plugins_add", "arguments": {}})),
             req(6, "tools/call", json!({"name": "engines_install", "arguments": {}})),
             req(7, "tools/call", json!({"name": "adb_device_show", "arguments": {}})),
-            req(8, "tools/call", json!({"name": "mcp__craft-anything__web_site_open", "arguments": {}})),
+            req(8, "tools/call", json!({"name": "mcp__ghostwright__web_site_open", "arguments": {}})),
             req(9, "tools/call", json!({"name": "web-site-open", "arguments": {}})),
         ],
     );
@@ -547,7 +547,7 @@ fn restricted_web_opens_never_use_a_saved_sign_in() {
 
     let input: String = [
         req(1, "tools/call", json!({"name": "web_site_open", "arguments": {"url": "https://example.com", "signed_in": true}})),
-        req(2, "tools/call", json!({"name": "mcp__craft-anything__web_site_open", "arguments": {"url": "https://example.com", "signed_in": "yes"}})),
+        req(2, "tools/call", json!({"name": "mcp__ghostwright__web_site_open", "arguments": {"url": "https://example.com", "signed_in": "yes"}})),
     ]
     .iter()
     .map(|l| format!("{l}\n"))

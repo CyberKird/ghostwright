@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build and package Craft Anything for FreeBSD:
+# Build and package Ghostwright for FreeBSD:
 #
-#   $DIST/craft-anything-<version>-freebsd-x86_64.tar.gz   a /usr/local-style tree:
-#       craft-anything-<version>-freebsd-x86_64/{bin, share/applications, share/icons,
-#       share/metainfo, share/doc/craft-anything}
-#   bin/ holds craft-anything, plus craft-anything-cli once apps/craft-anything-cli exists.
+#   $DIST/ghostwright-<version>-freebsd-x86_64.tar.gz   a /usr/local-style tree:
+#       ghostwright-<version>-freebsd-x86_64/{bin, share/applications, share/icons,
+#       share/metainfo, share/doc/ghostwright}
+#   bin/ holds ghostwright, plus ghostwright-cli once apps/craft-anything-cli exists.
 #
 # Install by copying the tree's contents into /usr/local:
-#   tar -xzf craft-anything-<version>-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
+#   tar -xzf ghostwright-<version>-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
 #
 # Usage: packaging/freebsd/package.sh [--skip-build] [--dry-run]
 #   --dry-run   stage the tree from stub binaries and list it, without building (works on any OS)
@@ -17,7 +17,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.craft-anything
+APP_ID=io.github.cyberkird.ghostwright
 
 SKIP_BUILD=0
 DRY_RUN=0
@@ -58,9 +58,9 @@ if [[ "$DRY_RUN" = 0 ]] && [[ "$(uname -s)" != FreeBSD ]]; then
   echo "error: build on FreeBSD (or pass --dry-run to check the tree layout)" >&2
   exit 2
 fi
-BASENAME="craft-anything-$VERSION-freebsd-$ARCH"
+BASENAME="ghostwright-$VERSION-freebsd-$ARCH"
 
-echo "==> Craft Anything $VERSION for FreeBSD $ARCH"
+echo "==> Ghostwright $VERSION for FreeBSD $ARCH"
 
 # The release VM has 12 GB; full parallelism on the biggest crates runs it out of memory.
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-4}"
@@ -89,7 +89,7 @@ fi
 # ---- stage a /usr/local-style tree --------------------------------------------------------------
 # FreeBSD's install(1) has no -D: create the directories first.
 mkdir -p "$STAGE/bin" "$STAGE/share/applications" \
-  "$STAGE/share/metainfo" "$STAGE/share/icons" "$STAGE/share/doc/craft-anything"
+  "$STAGE/share/metainfo" "$STAGE/share/icons" "$STAGE/share/doc/ghostwright"
 for b in "${BINS[@]}"; do
   install -m 755 "$BIN/$b" "$STAGE/bin/"
   strip "$STAGE/bin/$b" 2>/dev/null || true
@@ -99,12 +99,12 @@ install -m 644 "$LINUX/$APP_ID.desktop" "$STAGE/share/applications/$APP_ID.deskt
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRAFT_ANYTHING_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/share/icons/"
-copy_docs "$STAGE/share/doc/craft-anything"
-if [[ -f "$ROOT/ATTRIBUTION.md" ]]; then install -m 644 "$ROOT/ATTRIBUTION.md" "$STAGE/share/doc/craft-anything/"; fi
+copy_docs "$STAGE/share/doc/ghostwright"
+if [[ -f "$ROOT/ATTRIBUTION.md" ]]; then install -m 644 "$ROOT/ATTRIBUTION.md" "$STAGE/share/doc/ghostwright/"; fi
 
 for f in "${BINS[@]/#/bin/}" "share/applications/$APP_ID.desktop" \
   "share/icons/hicolor/256x256/apps/$APP_ID.png" \
-  share/doc/craft-anything/LICENSE-MIT share/doc/craft-anything/LICENSE-APACHE; do
+  share/doc/ghostwright/LICENSE-MIT share/doc/ghostwright/LICENSE-APACHE; do
   if [[ ! -e "$STAGE/$f" ]]; then echo "error: $f is missing from the package" >&2; exit 1; fi
 done
 

@@ -110,7 +110,7 @@ Add to a running build	补充正在进行的构建
 Added	已添加
 Added {n} picture(s). The builder uses them from your next change.	已添加 {n} 张图片。构建助手会从你下次提出修改时开始使用。
 Address to file offset	地址转文件偏移
-Adds its decompiler to Deep mode. Craft Anything can download and set it up for you.	将其反编译器加入深度模式。Craft Anything 可以为你下载并设置。
+Adds its decompiler to Deep mode. Ghostwright can download and set it up for you.	将其反编译器加入深度模式。Ghostwright 可以为你下载并设置。
 Advanced	高级
 After installing one, look for it again.	安装后，请重新查找。
 Agent	智能体
@@ -250,7 +250,7 @@ Classes	类
 Claude Code folder (CLAUDE_CONFIG_DIR)	Claude Code 文件夹 (CLAUDE_CONFIG_DIR)
 Clean room	净室
 Clean room / Deep	净室 / 深度
-Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Craft Anything has.	净室模式从不读取原作的代码、文件或页面源代码。深度模式会使用 Craft Anything 的全部工具读取它们。
+Clean room never reads the original's code, files or page source. Deep mode reads them with every tool Ghostwright has.	净室模式从不读取原作的代码、文件或页面源代码。深度模式会使用 Ghostwright 的全部工具读取它们。
 Clean room never reads the original's code, files or page source: it works from what you can see. Deep reads them with every tool, and with Ghidra when it's installed. Every finding records which was used.	净室模式不会读取原作的代码、文件或网页源码，只依据可见内容工作。深度模式会使用全部工具读取这些内容，安装 Ghidra 后也会使用它。每项发现都会记录所用模式。
 Clean room on	净室模式已开启
 Clean room or Deep	净室或深度模式
@@ -308,13 +308,13 @@ Couldn't save your settings.	无法保存设置。
 Couldn't start a worker thread: {e}	无法启动工作线程：{e}
 Couldn't start it.	无法启动。
 Coverage unknown	覆盖范围未知
-Craft Anything	Craft Anything
-Craft Anything can't build with {engine}, so Unity is the closest match.	Craft Anything 无法使用 {engine} 构建，因此改用最接近的 Unity。
-Craft Anything or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	工作期间 Craft Anything 或计算机已关闭。目前的进度全部保留；选择“继续”可从停止处接着进行。
-Craft Anything reads its code and files with every tool it has. For your private use.	Craft Anything 使用全部工具读取其代码和文件。仅供你个人使用。
-Craft Anything reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Craft Anything 会使用全部工具读取原作的代码、文件和页面源代码；已安装 Ghidra 时也会使用它。
-Craft Anything report.md	Craft Anything 报告.md
-Craft Anything's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	将删除 Craft Anything 的记录、检查结果及 app/ 中构建的全部内容。文件夹中你自己的文件保持不变。
+Ghostwright	Ghostwright
+Ghostwright can't build with {engine}, so Unity is the closest match.	Ghostwright 无法使用 {engine} 构建，因此改用最接近的 Unity。
+Ghostwright or the computer closed while it was working. Everything so far is kept; Continue picks up where it stopped.	工作期间 Ghostwright 或计算机已关闭。目前的进度全部保留；选择“继续”可从停止处接着进行。
+Ghostwright reads its code and files with every tool it has. For your private use.	Ghostwright 使用全部工具读取其代码和文件。仅供你个人使用。
+Ghostwright reads the original's code, files and page source with every tool it has, and with Ghidra when it's installed.	Ghostwright 会使用全部工具读取原作的代码、文件和页面源代码；已安装 Ghidra 时也会使用它。
+Ghostwright report.md	Ghostwright 报告.md
+Ghostwright's records, checks and anything it built in app/ are deleted. Your own files in the folder stay as they are.	将删除 Ghostwright 的记录、检查结果及 app/ 中构建的全部内容。文件夹中你自己的文件保持不变。
 Crash dump	崩溃转储
 Create the project	创建项目
 Critical	严重
@@ -507,7 +507,7 @@ Hide the console	隐藏控制台
 High	高
 Home	首页
 How alike a rebuild must look to the original before refining stops.	重建结果与原作的外观相似度达到多少时停止改进。
-How closely may Craft Anything look at it?	允许 Craft Anything 研究到什么程度？
+How closely may Ghostwright look at it?	允许 Ghostwright 研究到什么程度？
 How complete is the rebuild	重建完成度
 How do I open an app?	如何打开应用？
 How do the window and the page talk to each other?	窗口与网页之间如何通信？
@@ -567,7 +567,7 @@ Is there any readable text inside?	里面有可读的文本吗？
 Is this file safe to open?	这个文件可以安全打开吗？
 It closed straight away.	它启动后立即关闭了。
 It closed straight away. It said:	程序启动后立即关闭。输出如下：
-It isn't on this computer yet. Craft Anything can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	此电脑尚未安装。Craft Anything 可以下载 Ghidra {version} 及所需的 Java 运行时 (约 {mb} MB)，对照发布者的校验和验证两者，并安装到自己的文件夹中。电脑上的其他内容不会改变。
+It isn't on this computer yet. Ghostwright can download Ghidra {version} and the Java runtime it needs (about {mb} MB), check both against their publishers' checksums, and set them up in its own folder. Nothing else on your computer changes.	此电脑尚未安装。Ghostwright 可以下载 Ghidra {version} 及所需的 Java 运行时 (约 {mb} MB)，对照发布者的校验和验证两者，并安装到自己的文件夹中。电脑上的其他内容不会改变。
 It isn't on this computer yet. Install Ghidra {version} from its release page, then choose its folder.	这台计算机尚未安装 Ghidra。请从发布页面安装 Ghidra {version}，然后选择其文件夹。
 It's already open.	它已经打开了。
 It's already open. Right-click it to open another copy.	已经打开。右键点击可再打开一个副本。
@@ -612,7 +612,7 @@ Last: {what}	最近：{what}
 Launch an app	启动应用
 Leave a few GB for the rest of your computer.	请为计算机的其他任务留出几 GB 内存。
 Leave a path empty to use the managed install. We never need environment variables.	路径留空即可使用托管安装，无需设置环境变量。
-Leave empty to use the one Craft Anything sets up.	留空则使用 Craft Anything 安装的版本。
+Leave empty to use the one Ghostwright sets up.	留空则使用 Ghostwright 安装的版本。
 Let a project generate assets	允许项目生成素材
 Let's go	开始吧
 Lets the builder make realistic 3D models and textures for games, {model} a model, with a {budget} budget per project.	允许构建助手为游戏制作逼真的 3D 模型和纹理，每个模型 {model}，每个项目预算 {budget}。
@@ -743,8 +743,8 @@ Not now	暂时不要
 Nothing allowed yet.	尚未允许任何操作。
 Nothing found	未找到内容
 Nothing inside it is read.	不会读取其内部内容。
-Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.	不会读取其内部内容；Craft Anything 仅依据你能看到的内容工作。你的版本会使用自己的美术素材。
-Nothing inside the original is read: not its code, files or page source. Craft Anything works from what you can see: pictures, the page as a visitor sees it, and watching it run.	不会读取原作的内部内容，包括代码、文件和网页源码。Craft Anything 仅根据可见内容工作：图片、访客所见的网页以及运行时的表现。
+Nothing inside it is read; Ghostwright works from what you can see. Your version gets its own art.	不会读取其内部内容；Ghostwright 仅依据你能看到的内容工作。你的版本会使用自己的美术素材。
+Nothing inside the original is read: not its code, files or page source. Ghostwright works from what you can see: pictures, the page as a visitor sees it, and watching it run.	不会读取原作的内部内容，包括代码、文件和网页源码。Ghostwright 仅根据可见内容工作：图片、访客所见的网页以及运行时的表现。
 Nothing made yet. What you make shows up here.	还没有作品。你制作的内容会显示在这里。
 Nothing matches the filter.	没有符合筛选条件的内容。
 Nothing matches.	没有匹配项。
@@ -867,7 +867,7 @@ Plugin command or address	插件命令或地址
 Plugin id	插件 ID
 Plugin removed.	已移除插件。
 Plugins	插件
-Plugins add tools Craft Anything offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	插件为 Craft Anything 添加可直接使用的工具：包括 MCP 服务器 (命令或地址，添加后需读取其工具)，以及 WebAssembly 组件 (.wasm 文件，无法访问你的文件或网络)。
+Plugins add tools Ghostwright offers as its own: MCP servers (a command or an address; read their tools after adding) or WebAssembly components (a .wasm file, which can't touch your files or the network).	插件为 Ghostwright 添加可直接使用的工具：包括 MCP 服务器 (命令或地址，添加后需读取其工具)，以及 WebAssembly 组件 (.wasm 文件，无法访问你的文件或网络)。
 Plugins added here always ask before each call.	此处添加的插件在每次调用前都会询问。
 Plugins read. Their new tools are offered from the next start.	已读取插件。下次启动起即可使用它们的新工具。
 Preserving software that's no longer supported.	保存已停止维护的软件。
@@ -1037,7 +1037,7 @@ Sign in and add the Unity Editor	登录并添加 Unity Editor
 Sign in and install Unreal Engine	登录并安装 Unreal Engine
 Simple	简单
 Simple: say what you want and it's handled for you. Advanced: every tool, the evidence and the logs.	简单：描述需求，即可为你处理。高级：使用所有工具，查看证据和日志。
-Since Craft Anything opened.	自 Craft Anything 启动以来。
+Since Ghostwright opened.	自 Ghostwright 启动以来。
 Size	大小
 Skip setup	跳过设置
 Smart contract interface	智能合约接口
@@ -1094,14 +1094,14 @@ Take files out of an Unreal pak	从 Unreal pak 中提取文件
 Take out packed files	提取打包文件
 Target	目标
 Targets	目标
-That folder already has {names}, where Craft Anything keeps its own files. Pick another folder, or move those out first.	该文件夹中已有 {names}，Craft Anything 会在其中存放自身文件。请选择其他文件夹，或先将它们移出。
+That folder already has {names}, where Ghostwright keeps its own files. Pick another folder, or move those out first.	该文件夹中已有 {names}，Ghostwright 会在其中存放自身文件。请选择其他文件夹，或先将它们移出。
 That folder is already a project, so it's open now.	该文件夹已经是项目，现已打开。
 The Rust toolchain (rustup.rs).	Rust 工具链 (rustup.rs)。
 The builder answers its own questions and says what it chose ("I decided: …"), so you can change it.	构建助手会自行回答问题并说明选择 (“我决定：…”)，方便你修改。
 The builder makes the game's 3D models and textures from descriptions of original designs, paid from your fal.ai account. Models are low-poly so the game runs fast. A textured model costs {model} and a picture {picture}. Each project has a {budget} budget, and you're asked before it goes over. The key is kept in your system keychain.	构建助手根据原创设计的描述生成游戏的 3D 模型和纹理，费用从你的 fal.ai 账户扣除。模型采用低多边形设计，让游戏运行流畅。带纹理的模型费用为 {model}，图片费用为 {picture}。每个项目的预算为 {budget}，超出前会先询问你。密钥保存在系统钥匙串中。
 The builder reads them (code, notes, pictures) and builds the app in a new app folder beside them. Your files stay as they are.	构建助手会读取这些文件 (代码、笔记、图片)，并在旁边新建 app 文件夹来构建应用。你的文件保持不变。
 The builder will decide its questions and tell you what it chose.	构建助手会自行决定，并告知你它的选择。
-The builder works on these files directly and keeps what works. Craft Anything adds a few records of its own beside them.	构建助手直接编辑这些文件，并保留已有的有效内容。Craft Anything 会在旁边添加少量自身记录。
+The builder works on these files directly and keeps what works. Ghostwright adds a few records of its own beside them.	构建助手直接编辑这些文件，并保留已有的有效内容。Ghostwright 会在旁边添加少量自身记录。
 The builder's questions	构建助手的问题
 The builder's questions come to you as cards, and it waits for your answer.	构建助手的问题会以卡片形式交给你，并等待你的回答。
 The builder's questions will come to you.	构建助手的问题会交给你回答。
@@ -1215,7 +1215,7 @@ What a program exports	程序导出的内容
 What a program imports	程序导入的内容
 What are its main parts?	它主要由哪些部分组成？
 What brings you here?	你想用它做什么？
-What can Craft Anything do?	Craft Anything 可以做什么？
+What can Ghostwright do?	Ghostwright 可以做什么？
 What data was sent?	发送了哪些数据？
 What do you want to look inside?	你想查看什么的内部？
 What do you want to make?	你想制作什么？
@@ -1270,7 +1270,7 @@ Why we ask	为什么询问
 Window / focus info	窗口 / 焦点信息
 Windows resources	Windows 资源
 Wireshark tools check	检查 Wireshark 工具
-Without it, Deep mode uses Craft Anything's own decompiler, which is rougher.	未安装时，深度模式会使用 Craft Anything 自带的反编译器，结果较为粗略。
+Without it, Deep mode uses Ghostwright's own decompiler, which is rougher.	未安装时，深度模式会使用 Ghostwright 自带的反编译器，结果较为粗略。
 Work out a copy's size	计算副本大小
 Work out what an installed app is built on	分析已安装应用所用的技术
 Workbench	工作台
@@ -1431,12 +1431,12 @@ View	显示
 Window	窗口
 Help	帮助
 Command palette	命令面板
-Craft Anything on GitHub	GitHub 上的 Craft Anything
+Ghostwright on GitHub	GitHub 上的 Ghostwright
 Report a problem…	报告问题…
-Quit Craft Anything	退出 Craft Anything
-About Craft Anything	关于 Craft Anything
+Quit Ghostwright	退出 Ghostwright
+About Ghostwright	关于 Ghostwright
 Services	服务
-Hide Craft Anything	隐藏 Craft Anything
+Hide Ghostwright	隐藏 Ghostwright
 Hide others	隐藏其他
 Show all	全部显示
 Close window	关闭窗口

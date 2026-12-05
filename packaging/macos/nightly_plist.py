@@ -16,7 +16,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.craft-anything.nightly"
+IDENTIFIER = "io.github.cyberkird.ghostwright.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -36,7 +36,7 @@ def render(template: bytes, version: str, commit: str) -> bytes:
         CFBundleName="CraftAnything Nightly",
         CFBundleIdentifier=IDENTIFIER,
         CFBundleExecutable="CraftAnything",
-        CFBundleIconFile="craft-anything-nightly",
+        CFBundleIconFile="ghostwright-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],
         CraftAnythingVersion=version,

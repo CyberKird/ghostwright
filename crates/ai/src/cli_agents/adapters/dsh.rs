@@ -31,11 +31,11 @@ const OWN_DEFAULT: &str = crate::anthropic::CLAUDE_CODE_DEFAULT;
 
 /// The tool server's id inside the overlay. Distinct from the one a person may have added to their
 /// own profile by hand, so the two never replace each other.
-const OVERLAY_ID: &str = "mcp-craft-anything-run";
+const OVERLAY_ID: &str = "mcp-ghostwright-run";
 
-/// The run's server name: not `craft-anything`, which the person's own registration uses, as the
+/// The run's server name: not `ghostwright`, which the person's own registration uses, as the
 /// harness refuses to start two clients with one name.
-const OVERLAY_SERVER: &str = "craft-anything-run";
+const OVERLAY_SERVER: &str = "ghostwright-run";
 
 /// DeepSeek Harness run as a coding agent: one task in, its last message out.
 pub struct DeepSeekHarness;
@@ -122,7 +122,7 @@ impl AgentAdapter for DeepSeekHarness {
         // The write a run uses, once, before the build starts: a temporary folder that can't take
         // the overlay stops the build here with a fix, not part-way through one. The run makes and
         // removes its own folder; this only proves one can be written in that place.
-        let probe = std::env::temp_dir().join(format!("craft-anything-dsh-probe-{}.yml", std::process::id()));
+        let probe = std::env::temp_dir().join(format!("ghostwright-dsh-probe-{}.yml", std::process::id()));
         let written = craft_anything_platform::write_atomic_private(&probe, b"[]\n")
             .map_err(|e| e.with_remediation("Point TMP at a folder that can be written and has space, then start the build again.".to_string()));
         let _ = std::fs::remove_file(&probe);
@@ -153,7 +153,7 @@ fn run_patch(dir: Option<&std::path::Path>, yaml: &str) -> String {
 
 /// A path no run wrote anything to.
 fn missing_overlay() -> String {
-    std::env::temp_dir().join(format!("craft-anything-dsh-{}-missing.yml", std::process::id())).display().to_string()
+    std::env::temp_dir().join(format!("ghostwright-dsh-{}-missing.yml", std::process::id())).display().to_string()
 }
 
 /// Models every Harness ships with, as `provider/model`.
@@ -322,7 +322,7 @@ fn name_after(text: &str, sigil: char) -> Vec<String> {
 /// on (the headless profile leaves it off) and makes the model the default.
 fn overlay_yaml(mcp: Option<&McpCommand>, model: Option<&str>, desktop: &str) -> String {
     let q = |s: &str| format!("'{}'", s.replace('\'', "''"));
-    let mut out = String::from("# Craft Anything's overlay for this run. Generated; safe to delete.\n");
+    let mut out = String::from("# Ghostwright's overlay for this run. Generated; safe to delete.\n");
     if let Some(mcp) = mcp {
         let args: String = mcp.args.iter().map(|a| format!("\n          - {}", q(a))).collect();
         out.push_str(&format!(
@@ -360,7 +360,7 @@ mod tests {
     /// A tool server command for a run's project.
     fn mcp() -> McpCommand {
         McpCommand {
-            command: r"C:\Program Files\Craft Anything\craft-anything-cli.exe".into(),
+            command: r"C:\Program Files\Ghostwright\ghostwright-cli.exe".into(),
             args: vec!["mcp".into(), "--project".into(), r"C:\w\p\investigation.cany".into()],
             notes: None,
         }
@@ -425,7 +425,7 @@ mod tests {
         let written = std::fs::read_to_string(&path).expect("read the overlay");
         assert!(written.contains("- insert:"), "{written}");
         assert!(written.contains(OVERLAY_ID), "{written}");
-        assert!(written.contains("serverName: craft-anything-run\n"), "the person's own registration keeps its name: {written}");
+        assert!(written.contains("serverName: ghostwright-run\n"), "the person's own registration keeps its name: {written}");
         // The server's own arguments, including the run's project, quoted for YAML.
         assert!(written.contains("- 'mcp'"), "{written}");
         assert!(written.contains(&format!("- '{}'", mcp.args[2])), "{written}");

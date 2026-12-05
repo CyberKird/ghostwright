@@ -3,7 +3,7 @@
 # Stable packaging (package.sh, verify.sh) does not source this file.
 
 MAC_NIGHTLY_APP='CraftAnything Nightly.app'
-MAC_NIGHTLY_ID='ai.storyteller.craft-anything.nightly'
+MAC_NIGHTLY_ID='io.github.cyberkird.ghostwright.nightly'
 MAC_NIGHTLY_SECRETS=(APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD KEYCHAIN_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID)
 
 mac_nightly_die() { printf 'error: %s\n' "$*" >&2; exit 2; }
