@@ -122,6 +122,13 @@ pub const TOOLS: &[&str] = &[
     "web_site_sign_out",
     // Checks a script's form; it touches no target and starts no browser.
     "web_walkthrough_check",
+    // Pictures the person names by path (their own, a screenshot, a build's picture): what a viewer
+    // sees, plus the picture file's own header (size, colour profile, EXIF summary without GPS
+    // values). These never fall back to the open target and read no program's code.
+    "image_inspect",
+    "image_palette",
+    "image_compare",
+    "image_regions",
     // A program watched from outside: its window, the controls on its screen, a recorded run.
     "native_window_capture",
     "runtime_ui_read",

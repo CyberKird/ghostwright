@@ -34,8 +34,9 @@ dirs = "6"
 # base64 for the loopback handshake; PNG decoding is for screenshot pixel diffs. All pure Rust.
 base64 = "0.22"
 png = "0.17"
-# The person's reference pictures may be JPEG, WebP or GIF (decoders only; pure Rust, MIT/Apache).
-image = { version = "0.25", default-features = false, features = ["jpeg", "webp", "gif"] }
+# The person's reference pictures may be JPEG, WebP or GIF; the image tools also read PNG and APNG
+# through it (decoders only; pure Rust, MIT/Apache).
+image = { version = "0.25", default-features = false, features = ["jpeg", "webp", "gif", "png"] }
 
 [features]
 # WASM component plugins (R1.8): compiles wasmtime, so off by default.
