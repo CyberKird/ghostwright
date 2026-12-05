@@ -12,9 +12,6 @@ Ghostwright is a fork of [Craft Anything](https://github.com/storytold/craft-any
 Team and contributors (MIT or Apache-2.0). The upstream engine, tools and tests are all here; this fork
 renames the product, replaces the brand and icon, and adds what is listed below.
 
-> **Status: early alpha.** The upstream project is alpha and so is this fork. Read
-> [docs/STATUS.md](docs/STATUS.md) and [docs/tool-status.md](docs/tool-status.md) for what was checked.
-
 ## What this fork adds
 
 - **Video.** `video_decompose`, `video_review_apply`, `video_report_show`, `video_reports_compare` take a
@@ -46,8 +43,17 @@ labelled as such in their output.
 Switch with `ghostwright-cli settings-set --key deep_mode --value true`, or `--deep` for one run.
 This is a rule about what Ghostwright offers; it is not an operating-system sandbox.
 
-Use it on software you own or are allowed to examine. It never bypasses DRM, logins or anti-cheat.
-Do not copy logos, photos or text unless you own them or have permission.
+## Status
+
+Early alpha, like the upstream project it is forked from. What works, what is partial and what is
+next is in [docs/STATUS.md](docs/STATUS.md); the tool-by-tool checklist is
+[docs/tool-status.md](docs/tool-status.md). The additions of this fork (video, pictures, 3D models,
+the Ghidra variable, the skill) were each run through the real command line on sample files and have
+their own tests; the six upstream tests that fail on Windows still fail here, for the same reasons.
+
+**Responsible use.** Use Ghostwright on software you own or are allowed to examine. It never bypasses
+DRM, logins or anti-cheat. Rebuilds recreate layout, style and behaviour from evidence; do not copy
+logos, photos or text unless you own them or have permission.
 
 ## Build and run
 
