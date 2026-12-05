@@ -483,6 +483,18 @@ fn native_dos_image_show(ctx: &mut Ctx<'_>, params: Value) -> Result<ToolOutput,
 
 fn non_native_triage(t: &Target) -> (String, Vec<&'static str>, Vec<(&'static str, &'static str)>) {
     let n = &t.name;
+    // A 3D model reads as text or unknown bytes; its extension and content together say what it is.
+    if matches!(t.kind, TargetKind::Text | TargetKind::Script | TargetKind::Unknown)
+        && craft_anything_formats::model3d::is_model_extension(n)
+        && let Some(f) = craft_anything_formats::model3d::detect(&t.bytes, n)
+    {
+        let set = super::model3d_tools::TOOLSET.id();
+        return (
+            format!("{n} is a 3D model ({}).", f.label()),
+            vec!["core", set],
+            vec![("assets_model_inspect", "size, parts, materials, textures, animations and problems")],
+        );
+    }
     match t.kind {
         TargetKind::Apk => (
             format!("{n} is an Android app package."),

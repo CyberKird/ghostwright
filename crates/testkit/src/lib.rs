@@ -21,6 +21,7 @@ pub mod formats;
 pub mod games;
 pub mod java;
 pub mod managed;
+pub mod model3d;
 pub mod packed;
 pub mod pcap;
 pub mod program_facts;

@@ -6,6 +6,10 @@
 //! outside, as a visitor or a user would: a website's screenshots and visible layout, a picture of
 //! a window, the controls on its screen, a recorded run, a phone's screen. Every other tool, a
 //! plugin's included, needs Deep mode, so a new tool is Deep-only until it's added here.
+//!
+//! Reading a file's own structure is looking inside it, whoever made the file: the 3D model tools
+//! (`assets_model_inspect`, `assets_models_compare`) read meshes, materials and textures, so they
+//! stay Deep-only even for a model the person provides, like every other file reader.
 
 use crate::Availability;
 use craft_anything_evidence::{ErrorCode, ToolError};
